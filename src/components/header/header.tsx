@@ -26,7 +26,7 @@ export function SiteHeader({ theme, setTheme }: NavbarProps) {
         <nav
           id="main-nav"
           aria-label="Main"
-          className={`${menuOpen ? "flex" : "hidden"} order-2 w-full flex-col gap-1 border-t border-white/20 pt-2 text-left text-sm font-medium sm:flex-row sm:justify-center lg:order-none lg:flex lg:w-auto lg:flex-1 lg:border-0 lg:pt-0 xl:gap-3`}
+          className={`${menuOpen ? "flex" : "hidden"} order-2 w-full flex-col gap-1 border-t border-white/20 pt-2 text-left text-sm font-medium sm:flex-row sm:justify-center lg:order-0 lg:flex lg:w-auto lg:flex-1 lg:border-0 lg:pt-0 xl:gap-3`}
         >
           <a
             href="/"
@@ -42,7 +42,7 @@ export function SiteHeader({ theme, setTheme }: NavbarProps) {
           ))}
         </nav>
 
-        <label className="order-1 flex h-10 w-full items-center gap-2 rounded-full bg-white px-4 text-stone-600 focus-within:ring-2 focus-within:ring-amber-300 sm:order-none sm:ml-auto sm:w-52 lg:ml-0 lg:w-44 xl:w-56">
+        <label className="order-1 flex h-10 w-full items-center gap-2 rounded-full bg-white px-4 text-stone-600 focus-within:ring-2 focus-within:ring-amber-300 sm:order-0 sm:ml-auto sm:w-52 lg:ml-0 lg:w-44 xl:w-56">
           <Search size={18} className="shrink-0" aria-hidden="true" />
           <input
             type="search"
