@@ -5,6 +5,7 @@ interface CartState {
   lines: CartLine[];
   count: number;
   openBag: () => void;
+  clear: () => void;
   add: (line: CartLine) => void;
   update: (line: CartLine, quantity: number) => void;
   remove: (line: CartLine) => void;

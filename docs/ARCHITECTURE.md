@@ -12,7 +12,8 @@ The pathless parent route renders `App` as the storefront layout. Its `Outlet` c
 | `/shop`, `/shop/:category`         | Paginated and filterable product catalogue             |
 | `/search`                          | Product and brand search with catalogue filters        |
 | `/product/:slug`                   | Product gallery, purchasing controls and related items |
-| `/checkout`                        | Read-only bag or Buy now selection preview             |
+| `/checkout`                        | Validated mock checkout for a bag or Buy now selection |
+| `/order-confirmation`              | Mock receipt or missing-receipt state                  |
 | `/about`, `/brands`                | Retailer introduction and directory placeholder        |
 | `/contact`, `/stores`, `/policies` | Pending business details and policy status             |
 | `/account`                         | Guest status                                           |
@@ -24,7 +25,7 @@ The pathless parent route renders `App` as the storefront layout. Its `Outlet` c
 - `src/App.tsx` manages appearance, focus and scroll on navigation. A skip link targets the main landmark.
 - `src/components/header/header.tsx` owns a single active dialog. The native dialog handles modal focus and Escape. `NavLinks.tsx` shares primary links across breakpoints. `SearchOverlay.tsx` suggests products and pages. Submitting opens the full results route.
 - `src/components/footer/SiteFooter.tsx` groups links from the same page records. Footer colors and the dialog backdrop use semantic tokens in `src/styles/theme.css`.
-- `CartProvider` in `src/features/cart/CartProvider.tsx` wraps the persistent layout and owns the guest cart and its native dialog. `useCart` connects the header, product actions, drawer and checkout preview to the same state.
+- `CartProvider` in `src/features/cart/CartProvider.tsx` wraps the persistent layout and owns the guest cart and its native dialog. `useCart` connects the header, product actions, drawer and checkout to the same state.
 - `src/pages/homepage/homepage.tsx` composes sections from `src/features/home/`. Each carousel owns its selection. Native details elements manage FAQ disclosure. See the [homepage walkthrough](phases/04-homepage.md) for files and interactions.
 
 ## Product details and guest cart
@@ -33,7 +34,13 @@ The pathless parent route renders `App` as the storefront layout. Its `Outlet` c
 
 Cart lines reference a product and a variant. The current catalogue identifies a variant by product slug and size. Use stable backend variant IDs if shades or other options become available. `src/features/cart/cart.ts` validates quantities, merges matching lines and derives subtotals. Only slug, size and quantity are stored in `sparkora.cart.v1`. Restore resolves those fields against current catalogue data. A production order service must independently confirm stock and prices.
 
-`CheckoutPreview` reads the cart or resolves the Buy now parameters against the catalogue without updating the bag. It accepts no personal information. See [Phase 07](phases/07-shopping-cart.md).
+## Checkout and confirmation
+
+`CheckoutPage` reads the current bag through `useCart` or resolves Buy now parameters against the same product snapshot through `resolveLine`. Delivery selection updates the shared `OrderSummary`. The checkout form reads its contact and address inputs only for local validation. It never sends those fields to the mock service.
+
+`src/services/orderService.ts` exposes the mock implementation in `src/services/mock/orders.ts`. It validates each selected variant and price before generating a reference. Successful bag checkout calls `clear`. Direct checkout leaves the cart unchanged.
+
+React Router replaces the completed checkout history entry with `/order-confirmation`. Its state contains a reference, item snapshots and delivery and payment identifiers. The confirmation page validates that state before rendering. Direct visits without a receipt show a return link. No account history or backend order exists. See the [Phase 08 walkthrough](phases/08-checkout.md).
 
 ## Catalogue and search
 

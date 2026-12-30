@@ -102,7 +102,9 @@ export function CartDrawer({
               <p className="flex justify-between font-semibold" aria-live="polite">
                 Subtotal <span>{formatNpr(subtotal(lines))}</span>
               </p>
-              <p className="mt-1 mb-4 text-sm text-muted">Sample prices · Delivery fees pending</p>
+              <p className="mt-1 mb-4 text-sm text-muted">
+                Sample prices · Delivery calculated at checkout
+              </p>
               <Link className="button w-full" to="/checkout">
                 Checkout <ArrowRight size={17} />
               </Link>

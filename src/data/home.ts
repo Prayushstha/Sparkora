@@ -13,12 +13,12 @@ export const reviews = [
 export const questions = [
   [
     'Can I place an order?',
-    'This is a storefront preview. You can add samples to the bag, but no orders are submitted.',
+    'You can try a simulated checkout with fictional details. No real order is placed.',
   ],
   ['Where do you deliver?', 'Delivery areas, fees and estimated times are awaiting confirmation.'],
   [
     'How can I pay?',
-    'Payment options are still under review. This preview never asks for payment details.',
+    'Try cash on delivery or digital payment in the simulation. No payment details are collected.',
   ],
   [
     'Can I return a product?',

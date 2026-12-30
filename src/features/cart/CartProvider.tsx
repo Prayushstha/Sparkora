@@ -33,6 +33,7 @@ export function CartProvider({ products, children }: { products: Product[]; chil
         lines,
         count,
         openBag,
+        clear: () => commitLines([]),
         add(line) {
           commitLines(mergeLine(lines, line));
           openBag();

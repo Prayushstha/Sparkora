@@ -55,3 +55,11 @@
 - **Verification.** Combined TypeScript, ESLint, changed-file formatting and production build passed. Chromium verified merging, distinct variants, quantity controls, removal, subtotal, refresh, invalid data, storage failure and checkout previews.
 - **Known issues.** Local storage is browser-specific. The prototype caps quantities at 99 per size. Order submission remains pending. The repository-wide formatting check still flags three untouched files.
 - **Suggested commit.** `feat: implement persistent shopping cart and cart drawer`
+
+## 2026-12-30 — Phase 08 — Checkout and order confirmation
+
+- **Work.** Replaced the read-only checkout preview with validated guest and direct checkout flows, selectable delivery and simulated payment methods, live totals and a confirmation receipt.
+- **Files.** Updated `src/app/router.tsx`, `src/data/home.ts`, `src/features/cart/`, README, architecture and this log. Replaced `src/pages/storefront/CheckoutPreview.tsx` with `CheckoutPage.tsx`. Added `src/pages/storefront/OrderConfirmationPage.tsx`, `src/data/checkout.ts`, `src/features/checkout/`, `src/types/order.ts`, `src/services/orderService.ts`, `src/services/mock/orders.ts` and the [Phase 08 walkthrough](phases/08-checkout.md).
+- **Verification.** TypeScript, ESLint, changed-file Prettier and build passed. Chromium checked seven widths, validation, totals, both checkout paths, receipt refresh, bag persistence and privacy of fictional form values.
+- **Known issues.** Delivery rates and payment choices are provisional. The receipt belongs to the browser history entry. No account order history exists yet. Three unrelated files retain formatting differences.
+- **Suggested commit.** `feat: implement mock checkout and order confirmation`

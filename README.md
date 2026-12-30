@@ -6,13 +6,13 @@ Sparkora is a frontend prototype for a multi-brand, multi-branch cosmetics retai
 
 ## Project Status
 
-**Phases 06 and 07 — Product details and persistent shopping bag**
+**Phase 08 — Checkout and order confirmation**
 
-Open `/shop` or search for WAADI. Visit `/product/waadi-keratin-shampoo` to enlarge the supplied photograph. Try `/product/camellia-dew` to compare sample sizes and prices. The guest bag keeps selections in this browser across refreshes when local storage is available.
+Open `/shop`, add a product to the bag and choose Checkout. Alternatively, use Buy now on a product page to check out one selection while preserving the bag. Enter fictional contact and address details, choose delivery and payment options, then place a simulated order.
 
-The two WAADI products use supplied photographs. Other items use labelled placeholders. Prices, availability, popularity and reviews are demonstration data. Buy now and Checkout lead to a read-only selection summary. No payments or orders are processed.
+The confirmation shows a mock reference, quantities and NPR totals. The prototype sends no order, collects no payment and does not save the contact or address fields. The receipt stays with the browser history entry. The WAADI items use supplied photographs. Other items use placeholders. Prices, fees, availability and reviews are examples.
 
-See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md), [product details](docs/phases/06-product-details.md) and the [shopping bag](docs/phases/07-shopping-cart.md).
+See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md) and the [checkout walkthrough](docs/phases/08-checkout.md).
 
 ## Design Direction
 
@@ -56,7 +56,7 @@ The visual identity is provisional and may evolve during development.
 - [x] Product search, filtering and sorting
 - [x] Individual product details
 - [x] Shopping cart drawer
-- [ ] Checkout
+- [x] Simulated checkout and order confirmation
 - [ ] Customer authentication
 - [ ] Customer profile
 - [ ] Order history and tracking
@@ -142,7 +142,7 @@ Sparkora
 - **04** — Homepage (implemented using mock data)
 - **05** — Product catalogue and search (implemented)
 - **06–07** — Product details and persistent guest cart (implemented)
-- **08** — Simulated checkout and order confirmation
+- **08** — Simulated checkout and order confirmation (implemented)
 - **09–11** — Mock authentication, customer account and branch information
 - **12–13** — Seller and administration dashboards
 - **14–15** — Motion, accessibility, responsive refinement and final audit
