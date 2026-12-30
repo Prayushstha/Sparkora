@@ -1,14 +1,16 @@
 # Sparkora
 
-*A modern beauty and cosmetics shopping experience.*
+_A modern beauty and cosmetics shopping experience._
 
-Sparkora is a full-stack e-commerce platform designed for a multi-brand, multi-branch cosmetics retailer. The project aims to combine a premium visual identity, intuitive shopping experience, smooth animations, and centralized retail management.
+Sparkora is a frontend prototype for a multi-brand, multi-branch cosmetics retailer. The project aims to combine a premium visual identity, intuitive shopping experience, smooth animations, and centralized retail management.
 
 ## Project Status
 
-**In development — December 2026**
+**Phase 01 — Project foundation and architecture**
 
-The project is currently in its design and early frontend development phase. The initial goal is to build a functional customer-facing demo before implementing backend infrastructure and retail management systems.
+Run the app to see the existing header at `/`. The menu and header theme toggle work. Search, account controls and destinations beyond Home are unfinished. Unknown URLs show a 404 with a return link. There are no products, backend services, payments or authentication yet.
+
+See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md) and the [Phase 01 walkthrough](docs/phases/01-project-foundation.md).
 
 ## Design Direction
 
@@ -23,13 +25,13 @@ Sparkora follows a luxury minimalist design philosophy, emphasizing:
 
 ### Color Palette — Olive Atelier
 
-| Color | Hex |
-|---|---|
+| Color         | Hex       |
+| ------------- | --------- |
 | Primary Olive | `#586448` |
-| Deep Forest | `#28382B` |
-| Warm Ivory | `#EDEADD` |
-| Muted Brass | `#B7A47F` |
-| Dark Ink | `#272A23` |
+| Deep Forest   | `#28382B` |
+| Warm Ivory    | `#EDEADD` |
+| Muted Brass   | `#B7A47F` |
+| Dark Ink      | `#272A23` |
 
 ### Typography
 
@@ -82,22 +84,24 @@ Seller and administration requirements are subject to further planning.
 
 ## Technology Stack
 
-| Layer | Technology |
-|---|---|
-| Language | TypeScript |
-| Frontend | React |
-| Build Tool | Vite |
-| Styling | Tailwind CSS, CSS |
-| Routing | React Router |
-| Animations | Motion, GSAP |
-| Backend | Node.js, Express.js |
-| Database | PostgreSQL |
-| Version Control | Git, GitHub |
-| UI/UX Design | Figma |
+| Layer                       | Technology             |
+| --------------------------- | ---------------------- |
+| Language                    | TypeScript             |
+| Frontend                    | React                  |
+| Build Tool                  | Vite                   |
+| Styling                     | Tailwind CSS, CSS      |
+| Routing                     | React Router           |
+| Icons                       | Lucide React           |
+| Tooling                     | ESLint, Prettier       |
+| Planned animation libraries | Motion, GSAP as needed |
+| Future backend              | Node.js, Express.js    |
+| Future database             | PostgreSQL             |
+| Version Control             | Git, GitHub            |
+| UI/UX Design                | Figma                  |
 
 Additional libraries will be introduced as development requirements become clearer.
 
-## Application Architecture
+## Planned Application Architecture
 
 ```text
 Sparkora
@@ -130,54 +134,14 @@ Sparkora
 
 ## Development Roadmap
 
-### Phase 01 — Planning and Design
+- **01** — Project foundation and architecture (implemented)
+- **02–04** — Design system, shared layout and homepage
+- **05–08** — Catalogue, search, product details, cart and simulated checkout
+- **09–11** — Mock authentication, customer account and branch information
+- **12–13** — Seller and administration dashboards
+- **14–15** — Motion, accessibility, responsive refinement and final audit
 
-- [x] Define project objectives
-- [x] Establish initial design direction
-- [x] Create preliminary customer wireframes
-- [ ] Finalize customer user flows
-- [ ] Establish design system
-- [ ] Create responsive UI designs
-
-### Phase 02 — Frontend Demo
-
-- [ ] Initialize frontend architecture
-- [ ] Build reusable UI components
-- [ ] Develop homepage
-- [ ] Develop product catalogue
-- [ ] Implement product details
-- [ ] Implement cart interactions
-- [ ] Develop customer account interface
-- [ ] Implement mock checkout
-- [ ] Refine animations and responsiveness
-- [ ] Present demo for stakeholder feedback
-
-### Phase 03 — Backend Development
-
-- [ ] Design PostgreSQL database schema
-- [ ] Develop REST API
-- [ ] Implement authentication and authorization
-- [ ] Integrate product and inventory data
-- [ ] Implement order processing
-- [ ] Connect frontend to backend
-
-### Phase 04 — Retail Management
-
-- [ ] Finalize seller requirements
-- [ ] Develop seller dashboard
-- [ ] Implement branch-specific inventory
-- [ ] Develop administration dashboard
-- [ ] Implement role-based access control
-
-### Phase 05 — Production
-
-- [ ] Security testing
-- [ ] Accessibility testing
-- [ ] Performance optimization
-- [ ] Search engine optimization
-- [ ] Payment integration
-- [ ] Deployment
-- [ ] Production monitoring
+Backend development and production deployment are separate projects.
 
 ## Development Principles
 
@@ -192,14 +156,26 @@ Sparkora
 
 ## Getting Started
 
-For local frontend development:
+Use Node.js 22.12+ and npm. From the repository root run
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The initial demo will use mock data. Backend services, real payments and production infrastructure will be introduced in later phases.
+Open the local URL printed by Vite.
+
+| npm script             | Purpose                                     |
+| ---------------------- | ------------------------------------------- |
+| `npm run dev`          | Start Vite with hot reload                  |
+| `npm run typecheck`    | Check both TypeScript projects              |
+| `npm run lint`         | Run ESLint                                  |
+| `npm run format:check` | Check repository formatting without writing |
+| `npm run format`       | Format the whole repository                 |
+| `npm run build`        | Type-check and bundle into `dist/`          |
+| `npm run preview`      | Serve the latest build locally              |
+
+For focused changes, use `npx prettier --write <paths>` and `npx prettier --check <paths>` to avoid formatting unrelated files.
 
 ## Project Goals
 
