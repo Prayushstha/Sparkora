@@ -6,17 +6,19 @@ Vite serves `index.html`. Its module script loads `src/main.tsx`, which verifies
 
 The pathless parent route renders `App` as the storefront layout. Its `Outlet` changes while the header, main landmark and footer stay mounted. Unknown paths render `NotFoundPage` inside the same shell. A static host would need to serve the app entry for deep links.
 
-| Paths                              | Current content                                        |
-| ---------------------------------- | ------------------------------------------------------ |
-| `/`                                | Seven-section homepage                                 |
-| `/shop`, `/shop/:category`         | Paginated and filterable product catalogue             |
-| `/search`                          | Product and brand search with catalogue filters        |
-| `/product/:slug`                   | Product gallery, purchasing controls and related items |
-| `/checkout`                        | Validated mock checkout for a bag or Buy now selection |
-| `/order-confirmation`              | Mock receipt or missing-receipt state                  |
-| `/about`, `/brands`                | Retailer introduction and directory placeholder        |
-| `/contact`, `/stores`, `/policies` | Pending business details and policy status             |
-| `/account`                         | Guest status                                           |
+| Paths                              | Current content                                                 |
+| ---------------------------------- | --------------------------------------------------------------- |
+| `/`                                | Seven-section homepage                                          |
+| `/shop`, `/shop/:category`         | Paginated and filterable product catalogue                      |
+| `/search`                          | Product and brand search with catalogue filters                 |
+| `/product/:slug`                   | Product gallery, purchasing controls and related items          |
+| `/checkout`                        | Validated mock checkout for a bag or Buy now selection          |
+| `/order-confirmation`              | Mock receipt or missing-receipt state                           |
+| `/about`, `/brands`                | Retailer introduction and directory placeholder                 |
+| `/contact`, `/stores`, `/policies` | Pending business details and policy status                      |
+| `/login`, `/register`              | Frontend-only sign-in and registration                          |
+| `/forgot-password`                 | Simulated recovery and reset                                    |
+| `/account`                         | Temporary session status and sign-out, or a redirect to sign-in |
 
 `src/app/router.tsx` routes Home, Shop, search and product links through `src/pages/storefront/SamplePage.tsx`. The remaining page records in `src/constants/navigation.ts` render through `PreviewPage`. Unknown categories and product slugs use the shared 404.
 
@@ -41,6 +43,12 @@ Cart lines reference a product and a variant. The current catalogue identifies a
 `src/services/orderService.ts` exposes the mock implementation in `src/services/mock/orders.ts`. It validates each selected variant and price before generating a reference. Successful bag checkout calls `clear`. Direct checkout leaves the cart unchanged.
 
 React Router replaces the completed checkout history entry with `/order-confirmation`. Its state contains a reference, item snapshots and delivery and payment identifiers. The confirmation page validates that state before rendering. Direct visits without a receipt show a return link. No account history or backend order exists. See the [Phase 08 walkthrough](phases/08-checkout.md).
+
+## Simulated authentication
+
+`src/App.tsx` owns a nullable `DemoSession` containing only a display name. `AuthContext` shares it with the header, `AuthPage` and `SessionPage`. The cart provider stays mounted through session changes. Sign-out clears the session and a reload starts as a guest.
+
+`src/features/auth/AuthForm.tsx` reads inputs through FormData on submit, validates them locally, resets successful forms and passes only the optional display name to the session flow. The recovery steps stay inside `AuthPage`. There is no credential store, identity lookup, email sender, token or authentication API. Browser navigation redirects demonstrate the interface and provide no authorization. See [Phase 09](phases/09-authentication.md).
 
 ## Catalogue and search
 

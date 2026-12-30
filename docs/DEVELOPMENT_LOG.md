@@ -63,3 +63,11 @@
 - **Verification.** TypeScript, ESLint, changed-file Prettier and build passed. Chromium checked seven widths, validation, totals, both checkout paths, receipt refresh, bag persistence and privacy of fictional form values.
 - **Known issues.** Delivery rates and payment choices are provisional. The receipt belongs to the browser history entry. No account order history exists yet. Three unrelated files retain formatting differences.
 - **Suggested commit.** `feat: implement mock checkout and order confirmation`
+
+## 2026-12-30 — Phase 09 — Authentication interface
+
+- **Work.** Added sign-in, registration, simulated recovery, validation, password visibility, temporary session state and sign-out. Preserved the guest shopping bag.
+- **Files.** Added `src/features/auth/`, `src/pages/account/` and the [Phase 09 walkthrough](phases/09-authentication.md). Updated `src/App.tsx`, `src/app/router.tsx`, `src/components/header/header.tsx`, `src/constants/navigation.ts`, README, architecture and this log.
+- **Verification.** TypeScript, ESLint, changed-file Prettier and production build passed. Chromium checked seven sign-in widths, authentication flows, privacy of demo inputs and cart persistence.
+- **Known issues.** Frontend simulation only. Refresh ends the session. No real credentials, accounts, recovery email or dashboard. Three untouched files retain formatting differences.
+- **Suggested commit.** `feat: implement customer authentication prototype`

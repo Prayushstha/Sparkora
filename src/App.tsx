@@ -3,12 +3,14 @@ import { Outlet, useLocation } from 'react-router';
 import './App.css';
 import { SiteFooter } from './components/footer/SiteFooter';
 import { SiteHeader } from './components/header/header';
+import { AuthContext, type DemoSession } from './features/auth/useAuth';
 import { CartProvider } from './features/cart/CartProvider';
 import { useStorefront } from './features/products/useStorefront';
 import { toggleTheme } from './styles/theme';
 
 function App() {
   const { data, failed } = useStorefront();
+  const [session, setSession] = useState<DemoSession | null>(null);
   const [isDark, setIsDark] = useState(() => document.documentElement.dataset.theme === 'dark');
   const { key } = useLocation();
   const main = useRef<HTMLElement>(null);
@@ -34,24 +36,32 @@ function App() {
       </p>
     );
   return (
-    <CartProvider products={data.products}>
-      <a
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-surface focus:p-3"
-        href="#main"
-      >
-        Skip to content
-      </a>
-      <SiteHeader theme={isDark} onToggleTheme={() => setIsDark(toggleTheme() === 'dark')} />
-      <main
-        id="main"
-        ref={main}
-        tabIndex={-1}
-        className="grid flex-1 scroll-mt-24 items-center focus:outline-none"
-      >
-        <Outlet context={data} />
-      </main>
-      <SiteFooter />
-    </CartProvider>
+    <AuthContext.Provider
+      value={{
+        session,
+        signIn: (name) => setSession({ displayName: name || 'Demo customer' }),
+        signOut: () => setSession(null),
+      }}
+    >
+      <CartProvider products={data.products}>
+        <a
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-surface focus:p-3"
+          href="#main"
+        >
+          Skip to content
+        </a>
+        <SiteHeader theme={isDark} onToggleTheme={() => setIsDark(toggleTheme() === 'dark')} />
+        <main
+          id="main"
+          ref={main}
+          tabIndex={-1}
+          className="grid flex-1 scroll-mt-24 items-center focus:outline-none"
+        >
+          <Outlet context={data} />
+        </main>
+        <SiteFooter />
+      </CartProvider>
+    </AuthContext.Provider>
   );
 }
 export default App;

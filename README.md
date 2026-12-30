@@ -6,13 +6,17 @@ Sparkora is a frontend prototype for a multi-brand, multi-branch cosmetics retai
 
 ## Project Status
 
-**Phase 08 — Checkout and order confirmation**
+**Phase 09 — Authentication interface**
+
+Open `/login` and use a fictional email such as `mira@example.test` with a made-up password of at least eight characters. Registration at `/register` starts a temporary demo session. `/forgot-password` previews recovery without sending email. Sign out from `/account` or reload to end the session. The guest bag stays available.
+
+Authentication is simulated entirely in the frontend. The prototype creates no real accounts, stores no passwords and provides no access control. Use fictional details only.
 
 Open `/shop`, add a product to the bag and choose Checkout. Alternatively, use Buy now on a product page to check out one selection while preserving the bag. Enter fictional contact and address details, choose delivery and payment options, then place a simulated order.
 
 The confirmation shows a mock reference, quantities and NPR totals. The prototype sends no order, collects no payment and does not save the contact or address fields. The receipt stays with the browser history entry. The WAADI items use supplied photographs. Other items use placeholders. Prices, fees, availability and reviews are examples.
 
-See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md) and the [checkout walkthrough](docs/phases/08-checkout.md).
+See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md) the [checkout walkthrough](docs/phases/08-checkout.md) and the [authentication walkthrough](docs/phases/09-authentication.md).
 
 ## Design Direction
 
@@ -57,7 +61,7 @@ The visual identity is provisional and may evolve during development.
 - [x] Individual product details
 - [x] Shopping cart drawer
 - [x] Simulated checkout and order confirmation
-- [ ] Customer authentication
+- [x] Customer authentication simulation
 - [ ] Customer profile
 - [ ] Order history and tracking
 - [ ] Saved delivery addresses
@@ -143,7 +147,8 @@ Sparkora
 - **05** — Product catalogue and search (implemented)
 - **06–07** — Product details and persistent guest cart (implemented)
 - **08** — Simulated checkout and order confirmation (implemented)
-- **09–11** — Mock authentication, customer account and branch information
+- **09** — Authentication interface (implemented)
+- **10–11** — Customer account and branch information
 - **12–13** — Seller and administration dashboards
 - **14–15** — Motion, accessibility, responsive refinement and final audit
 

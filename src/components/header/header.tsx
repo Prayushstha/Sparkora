@@ -1,8 +1,9 @@
-import { Menu, Moon, Search, ShoppingBag, Sun, UserRound, X } from 'lucide-react';
+import { Menu, Moon, Search, ShoppingBag, Sun, UserRound, UserRoundCheck, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { pages } from '../../constants/navigation';
 import { NavLinks } from './NavLinks';
+import { useAuth } from '../../features/auth/useAuth';
 import { useCart } from '../../features/cart/useCart';
 import { SearchOverlay } from './SearchOverlay';
 
@@ -33,6 +34,7 @@ function HeaderDialog({
   onClose,
   ...themeProps
 }: ThemeProps & { panel: Panel; onClose: () => void }) {
+  const { session } = useAuth();
   const ref = useRef<HTMLDialogElement>(null);
   const { key } = useLocation();
   const openedAt = useRef(key);
@@ -77,11 +79,11 @@ function HeaderDialog({
           <NavLinks mobile />
           <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
             <NavLink
-              to={pages.account.path}
+              to={session ? pages.account.path : '/login'}
               className="flex min-h-control items-center gap-2 text-sm aria-[current=page]:underline"
             >
               <UserRound size={18} />
-              My account
+              {session ? 'My account' : 'Sign in'}
             </NavLink>
             <ThemeButton {...themeProps} />
           </div>
@@ -96,6 +98,8 @@ function NavActions({
   openPanel,
   ...themeProps
 }: ThemeProps & { openPanel: (panel: Panel) => void }) {
+  const { session } = useAuth();
+  const AccountIcon = session ? UserRoundCheck : UserRound;
   const { count: quantity, openBag } = useCart();
   return (
     <div className="flex items-center justify-self-end">
@@ -110,10 +114,10 @@ function NavActions({
       </button>
       <NavLink
         className="icon-button hidden aria-[current=page]:bg-background lg:inline-flex"
-        aria-label="My account"
-        to={pages.account.path}
+        aria-label={session ? 'My account' : 'Sign in'}
+        to={session ? pages.account.path : '/login'}
       >
-        <UserRound size={21} />
+        <AccountIcon size={21} />
       </NavLink>
       <button
         className="icon-button relative"

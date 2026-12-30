@@ -40,9 +40,8 @@ export const pages = {
   account: {
     path: '/account',
     label: 'My account',
-    title: 'Guest account',
-    description:
-      'You’re browsing as a guest. Sign-in and order history are unavailable in this preview.',
+    title: 'Sign in or create an account',
+    description: 'Try signing in with fictional details for a temporary demo session.',
   },
   policies: {
     path: '/policies',
