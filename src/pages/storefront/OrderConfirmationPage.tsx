@@ -1,9 +1,11 @@
+import { useAuth } from '../../features/auth/useAuth';
 import { CircleCheck } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { OrderSummary } from '../../features/checkout/OrderSummary';
 import { readReceipt } from '../../services/orderService';
 
 export function OrderConfirmationPage() {
+  const { session } = useAuth();
   const order = readReceipt(useLocation().state);
   return (
     <section className="mx-auto w-full max-w-3xl px-gutter py-12">
@@ -46,7 +48,12 @@ export function OrderConfirmationPage() {
           </p>
         </div>
       )}
-      <div className="mt-7 text-center">
+      <div className="mt-7 flex flex-wrap items-center justify-center gap-6">
+        {order && session?.orders.some((item) => item.reference === order.reference) && (
+          <Link className="underline underline-offset-4" to={`/account/orders/${order.reference}`}>
+            View order
+          </Link>
+        )}
         <Link className="button" to="/shop">
           Return to shop
         </Link>

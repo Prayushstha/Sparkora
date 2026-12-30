@@ -1,3 +1,4 @@
+import { useAuth } from '../../features/auth/useAuth';
 import { ArrowRight } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useOutletContext, useSearchParams } from 'react-router';
@@ -13,6 +14,7 @@ import { orderItems, simulateOrder } from '../../services/orderService';
 import type { Delivery } from '../../types/order';
 
 export function CheckoutPage() {
+  const { session, updateAccount } = useAuth();
   const { products } = useOutletContext<Storefront>();
   const { lines, openBag, clear } = useCart();
   const [params] = useSearchParams();
@@ -25,7 +27,7 @@ export function CheckoutPage() {
     Number(params.get('quantity')),
   );
   const selection = direct ? (item ? [item] : []) : lines;
-  const [delivery, setDelivery] = useState<Delivery>(deliveries[0]);
+  const [delivery, setDelivery] = useState<Delivery>(session?.delivery ?? deliveries[0]);
   const [errors, setErrors] = useState<Errors>({});
   const [failed, setFailed] = useState(false);
   const submitted = useRef(false);
@@ -47,6 +49,13 @@ export function CheckoutPage() {
     submitted.current = true;
     try {
       const order = simulateOrder(products, selection, delivery, payment);
+      if (session)
+        updateAccount({
+          orders: [
+            { ...order, placedAt: new Date().toISOString(), stage: 'Placed' },
+            ...session.orders,
+          ],
+        });
       navigate('/order-confirmation', {
         replace: true,
         state: {
@@ -89,6 +98,13 @@ export function CheckoutPage() {
           onSubmit={submit}
           onChange={(event) => {
             const field = event.target;
+            if (field instanceof HTMLSelectElement && field.name === 'savedAddress')
+              setErrors((current) => ({
+                ...current,
+                address: undefined,
+                city: undefined,
+                district: undefined,
+              }));
             if (field instanceof HTMLInputElement && Object.hasOwn(errors, field.name)) {
               setErrors((current) => ({ ...current, [field.name]: undefined }));
             }

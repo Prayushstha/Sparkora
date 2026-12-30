@@ -1,3 +1,4 @@
+import { WishlistButton } from '../account/WishlistButton';
 import { Plus } from 'lucide-react';
 import { useCart } from '../cart/useCart';
 import { quantityLimit, lineKey } from '../cart/cart';
@@ -41,7 +42,7 @@ export function AddToBag({
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="flex min-w-0 flex-col">
+    <article className="relative flex min-w-0 flex-col">
       <Link className="group flex flex-1 flex-col" to={`/product/${product.slug}`}>
         <div className="relative aspect-square w-full shrink-0">
           <div className="absolute inset-0">
@@ -56,6 +57,9 @@ export function ProductCard({ product }: { product: Product }) {
           {price(product)} <span className="text-muted">{product.size}</span>
         </p>
       </Link>
+      <div className="absolute top-2 right-2">
+        <WishlistButton product={product} />
+      </div>{' '}
       <AddToBag product={product} />
     </article>
   );

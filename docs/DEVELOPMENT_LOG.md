@@ -71,3 +71,11 @@
 - **Verification.** TypeScript, ESLint, changed-file Prettier and production build passed. Chromium checked seven sign-in widths, authentication flows, privacy of demo inputs and cart persistence.
 - **Known issues.** Frontend simulation only. Refresh ends the session. No real credentials, accounts, recovery email or dashboard. Three untouched files retain formatting differences.
 - **Suggested commit.** `feat: implement customer authentication prototype`
+
+## 2026-12-30 — Phase 10 — Customer account
+
+- **Work.** Added account navigation, order history and tracking, saved addresses, shared wishlist controls, settings and signed-in checkout integration.
+- **Files.** Updated app routing, navigation, authentication, product cards, checkout and storefront pages. Added account types, mock data, initialization, layout, features and pages. Updated README, architecture and this log. See the [Phase 10 walkthrough](phases/10-customer-account.md) for individual paths.
+- **Verification.** TypeScript, ESLint, changed-file Prettier and production build passed. Chromium exercised eight widths, both themes, account flows, guest checkout and authentication.
+- **Known issues.** Session changes expire on sign-out or reload. Tracking is simulated. Three unrelated files retain formatting differences.
+- **Suggested commit.** `feat: implement customer account orders wishlist and settings`

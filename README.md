@@ -6,17 +6,15 @@ Sparkora is a frontend prototype for a multi-brand, multi-branch cosmetics retai
 
 ## Project Status
 
-**Phase 09 — Authentication interface**
+**Phase 10 — Customer account**
 
-Open `/login` and use a fictional email such as `mira@example.test` with a made-up password of at least eight characters. Registration at `/register` starts a temporary demo session. `/forgot-password` previews recovery without sending email. Sign out from `/account` or reload to end the session. The guest bag stays available.
+Open `/login` with a fictional email such as `mira@example.test` and a made-up password of at least eight characters. You can also register at `/register`. The account overview at `/account` shows recent orders and shortcuts to saved addresses and wishlist items.
 
-Authentication is simulated entirely in the frontend. The prototype creates no real accounts, stores no passwords and provides no access control. Use fictional details only.
+Try saving a product with the heart button, adding a fictional address and choosing a preferred delivery method in Settings. Use Buy now or check out from the bag. Select the saved address, enter fictional contact details and choose a simulated payment method. Follow View order on the confirmation to see its tracking timeline.
 
-Open `/shop`, add a product to the bag and choose Checkout. Alternatively, use Buy now on a product page to check out one selection while preserving the bag. Enter fictional contact and address details, choose delivery and payment options, then place a simulated order.
+Sign-out or refresh clears the demo account, including edits and new orders. The shopping bag persists separately. Confirmation receipts stay with browser history entries and exclude contact and address fields. No real credentials, payments, orders or tracking services are involved. The WAADI items use supplied photographs. Other items use placeholders. Prices, fees, availability and reviews are examples.
 
-The confirmation shows a mock reference, quantities and NPR totals. The prototype sends no order, collects no payment and does not save the contact or address fields. The receipt stays with the browser history entry. The WAADI items use supplied photographs. Other items use placeholders. Prices, fees, availability and reviews are examples.
-
-See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md) the [checkout walkthrough](docs/phases/08-checkout.md) and the [authentication walkthrough](docs/phases/09-authentication.md).
+See the [account walkthrough](docs/phases/10-customer-account.md), [authentication](docs/phases/09-authentication.md), [checkout](docs/phases/08-checkout.md), [architecture](docs/ARCHITECTURE.md) and [development log](docs/DEVELOPMENT_LOG.md).
 
 ## Design Direction
 
@@ -62,9 +60,10 @@ The visual identity is provisional and may evolve during development.
 - [x] Shopping cart drawer
 - [x] Simulated checkout and order confirmation
 - [x] Customer authentication simulation
-- [ ] Customer profile
-- [ ] Order history and tracking
-- [ ] Saved delivery addresses
+- [x] Customer profile and settings
+- [x] Order history and simulated tracking
+- [x] Saved delivery addresses
+- [x] Wishlist
 - [x] Customer reviews
 - [x] Frequently asked questions
 - [ ] Store and contact information
@@ -148,7 +147,8 @@ Sparkora
 - **06–07** — Product details and persistent guest cart (implemented)
 - **08** — Simulated checkout and order confirmation (implemented)
 - **09** — Authentication interface (implemented)
-- **10–11** — Customer account and branch information
+- **10** — Customer account (implemented)
+- **11** — Store and business information
 - **12–13** — Seller and administration dashboards
 - **14–15** — Motion, accessibility, responsive refinement and final audit
 

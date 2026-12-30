@@ -1,28 +1,39 @@
-import { Link, Navigate } from 'react-router';
-import { useAuth } from '../../features/auth/useAuth';
+import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router';
+import { OrderList } from '../../features/account/OrderList';
+import { useAccount } from '../../features/auth/useAuth';
 
 export function SessionPage() {
-  const { session, signOut } = useAuth();
-  if (!session) return <Navigate to="/login" replace />;
+  const { account } = useAccount();
   return (
-    <section className="mx-auto max-w-2xl min-w-0 px-gutter py-section text-center">
+    <>
       <title>My account · Sparkora</title>
-      <h1 className="break-words text-secondary">Welcome, {session.displayName}</h1>
-      <p className="mt-4 text-muted">
-        You’re signed in to a demo session. Refreshing the page signs you out.
-      </p>
-      <div className="mt-7 flex flex-wrap items-center justify-center gap-6">
-        <Link to="/shop" className="button">
-          Continue shopping
-        </Link>
-        <button
-          type="button"
-          className="min-h-control cursor-pointer text-sm font-semibold underline underline-offset-4"
-          onClick={signOut}
+      <h1 className="text-section break-words text-secondary">Welcome, {account.displayName}</h1>
+      <p className="mt-2 text-sm text-muted">Demo account · {account.delivery.label} preferred</p>
+      <div className="my-8 grid gap-4 sm:grid-cols-2">
+        <Link
+          className="flex min-h-20 items-center justify-between rounded-control bg-background px-5 font-semibold"
+          to="/account/wishlist"
         >
-          Sign out
-        </button>
+          Wishlist ({account.wishlist.length})<ArrowUpRight size={18} />
+        </Link>
+        <Link
+          className="flex min-h-20 items-center justify-between rounded-control bg-background px-5 font-semibold"
+          to="/account/addresses"
+        >
+          Saved addresses ({account.addresses.length})<ArrowUpRight size={18} />
+        </Link>
       </div>
-    </section>
+      <div className="mb-4 flex items-center justify-between gap-2">
+        <h2 className="text-subheading">Recent orders</h2>
+        <Link to="/account/orders" className="text-sm underline underline-offset-4">
+          View all
+        </Link>
+      </div>
+      <OrderList orders={account.orders.slice(0, 2)} />
+      <Link to="/shop" className="button mt-8">
+        Continue shopping
+      </Link>
+    </>
   );
 }

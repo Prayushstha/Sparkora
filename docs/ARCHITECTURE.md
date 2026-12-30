@@ -6,19 +6,21 @@ Vite serves `index.html`. Its module script loads `src/main.tsx`, which verifies
 
 The pathless parent route renders `App` as the storefront layout. Its `Outlet` changes while the header, main landmark and footer stay mounted. Unknown paths render `NotFoundPage` inside the same shell. A static host would need to serve the app entry for deep links.
 
-| Paths                              | Current content                                                 |
-| ---------------------------------- | --------------------------------------------------------------- |
-| `/`                                | Seven-section homepage                                          |
-| `/shop`, `/shop/:category`         | Paginated and filterable product catalogue                      |
-| `/search`                          | Product and brand search with catalogue filters                 |
-| `/product/:slug`                   | Product gallery, purchasing controls and related items          |
-| `/checkout`                        | Validated mock checkout for a bag or Buy now selection          |
-| `/order-confirmation`              | Mock receipt or missing-receipt state                           |
-| `/about`, `/brands`                | Retailer introduction and directory placeholder                 |
-| `/contact`, `/stores`, `/policies` | Pending business details and policy status                      |
-| `/login`, `/register`              | Frontend-only sign-in and registration                          |
-| `/forgot-password`                 | Simulated recovery and reset                                    |
-| `/account`                         | Temporary session status and sign-out, or a redirect to sign-in |
+| Paths                                                          | Current content                                        |
+| -------------------------------------------------------------- | ------------------------------------------------------ |
+| `/`                                                            | Seven-section homepage                                 |
+| `/shop`, `/shop/:category`                                     | Paginated and filterable product catalogue             |
+| `/search`                                                      | Product and brand search with catalogue filters        |
+| `/product/:slug`                                               | Product gallery, purchasing controls and related items |
+| `/checkout`                                                    | Validated mock checkout for a bag or Buy now selection |
+| `/order-confirmation`                                          | Mock receipt or missing-receipt state                  |
+| `/about`, `/brands`                                            | Retailer introduction and directory placeholder        |
+| `/contact`, `/stores`, `/policies`                             | Pending business details and policy status             |
+| `/login`, `/register`                                          | Frontend-only sign-in and registration                 |
+| `/forgot-password`                                             | Simulated recovery and reset                           |
+| `/account`                                                     | Account overview and sign-out                          |
+| `/account/orders/:orderId?`                                    | History or simulated tracking for one order            |
+| `/account/addresses`, `/account/wishlist`, `/account/settings` | Session address book, saved products and preferences   |
 
 `src/app/router.tsx` routes Home, Shop, search and product links through `src/pages/storefront/SamplePage.tsx`. The remaining page records in `src/constants/navigation.ts` render through `PreviewPage`. Unknown categories and product slugs use the shared 404.
 
@@ -42,13 +44,19 @@ Cart lines reference a product and a variant. The current catalogue identifies a
 
 `src/services/orderService.ts` exposes the mock implementation in `src/services/mock/orders.ts`. It validates each selected variant and price before generating a reference. Successful bag checkout calls `clear`. Direct checkout leaves the cart unchanged.
 
-React Router replaces the completed checkout history entry with `/order-confirmation`. Its state contains a reference, item snapshots and delivery and payment identifiers. The confirmation page validates that state before rendering. Direct visits without a receipt show a return link. No account history or backend order exists. See the [Phase 08 walkthrough](phases/08-checkout.md).
+React Router replaces the completed checkout history entry with `/order-confirmation`. Its state contains a reference, item snapshots and delivery and payment identifiers. The confirmation page validates that state before rendering. Direct visits without a receipt show a return link. Signed-in submissions also add an in-memory order to the current account. Guest checkout produces only the receipt. See the [Phase 08 walkthrough](phases/08-checkout.md).
 
 ## Simulated authentication
 
-`src/App.tsx` owns a nullable `DemoSession` containing only a display name. `AuthContext` shares it with the header, `AuthPage` and `SessionPage`. The cart provider stays mounted through session changes. Sign-out clears the session and a reload starts as a guest.
+`src/App.tsx` owns a nullable `CustomerAccount`. `AuthContext` shares the session and update functions with the header, storefront and account pages. The cart provider stays mounted through session changes. Sign-out clears the session and a reload starts as a guest.
 
 `src/features/auth/AuthForm.tsx` reads inputs through FormData on submit, validates them locally, resets successful forms and passes only the optional display name to the session flow. The recovery steps stay inside `AuthPage`. There is no credential store, identity lookup, email sender, token or authentication API. Browser navigation redirects demonstrate the interface and provide no authorization. See [Phase 09](phases/09-authentication.md).
+
+## Customer account
+
+`AccountLayout` handles nested account navigation and forwards the storefront outlet context for product and order rendering. Guests go to login with an account return path. `AuthPage` limits that destination to known account routes. A guest heart action can also pass a product slug, which `App` checks against the catalogue before saving.
+
+`createDemoAccount` initializes two sample orders, standard delivery and empty address and wishlist lists. `useAccount` exposes a signed-in session to child pages. Updates replace the changed fields in React state. Addresses are copied into editable checkout fields on selection. Only product snapshots, a reference, timestamps, simulated status and delivery and payment choices enter account order history. See [Phase 10](phases/10-customer-account.md).
 
 ## Catalogue and search
 
@@ -70,7 +78,7 @@ The original PNGs in `src/assets/products/waadi/` are imported by `src/data/prod
 
 - Keep route declarations in `src/app/`. Pages in `src/pages/` compose feature components. Use `src/layouts/` when multiple pages need a persistent shell.
 - Keep domain-specific components and hooks under `src/features/<domain>/`. Promote shared controls to `src/components/` when reuse emerges.
-- Start with component state. Lift state to the nearest shared owner when it must survive navigation. Reassess the need for a store when cart or account features arrive.
+- Start with component state. Lift state to the nearest shared owner when it must survive navigation. The cart and demo account have separate providers and lifetimes.
 
 ## Mock service conventions
 

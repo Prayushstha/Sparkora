@@ -40,8 +40,8 @@ export const pages = {
   account: {
     path: '/account',
     label: 'My account',
-    title: 'Sign in or create an account',
-    description: 'Try signing in with fictional details for a temporary demo session.',
+    title: 'My account',
+    description: 'View simulated orders, saved addresses, wishlist and settings.',
   },
   policies: {
     path: '/policies',

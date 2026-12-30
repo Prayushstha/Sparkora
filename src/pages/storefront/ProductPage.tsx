@@ -1,3 +1,4 @@
+import { WishlistButton } from '../../features/account/WishlistButton';
 import { ChevronRight, Plus } from 'lucide-react';
 import { Link } from 'react-router';
 import { ProductCard } from '../../features/products/ProductCard';
@@ -94,7 +95,10 @@ export function ProductPage({ product, products, reviews }: ProductPageProps) {
             <p className="mb-3 text-sm font-semibold tracking-wider text-primary">
               {product.brand} · {product.category.name}
             </p>
-            <h1 className="text-secondary">{product.name}</h1>
+            <div className="flex items-start justify-between gap-2">
+              <h1 className="min-w-0 break-words text-secondary">{product.name}</h1>
+              <WishlistButton product={product} />
+            </div>
             <PurchaseOptions product={product} />
             <ProductInformation product={product} />
           </section>
