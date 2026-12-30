@@ -1,3 +1,5 @@
+import { Cutout } from './Cutout';
+import { silhouettes } from './silhouettes';
 import { useState } from 'react';
 import type { Product } from '../../types/product';
 import './media.css';
@@ -47,9 +49,17 @@ export function ProductImage({
 }) {
   const [failedSrc, setFailedSrc] = useState<string>();
   const { photo, category, name } = product;
+  const shape = photo && silhouettes[photo.src];
+  const available = photo && photo.src !== failedSrc;
   return (
-    <div className="product-media" data-category={category.slug}>
-      {photo && photo.src !== failedSrc ? (
+    <div
+      className="product-media"
+      data-photo={available || undefined}
+      data-category={category.slug}
+    >
+      {available && shape ? (
+        <Cutout photo={photo} shape={shape} onError={() => setFailedSrc(photo.src)} />
+      ) : available ? (
         <img
           className="size-full object-contain"
           src={photo.src}

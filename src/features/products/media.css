@@ -16,6 +16,6 @@
   --media: color-mix(in srgb, var(--surface) 55%, var(--background));
 }
 
-.product-media:has(img) {
-  background: var(--surface);
+.product-media[data-photo] {
+  background: transparent;
 }

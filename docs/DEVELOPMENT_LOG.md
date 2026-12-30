@@ -117,3 +117,10 @@
 - **Verification.** TypeScript build, lint, focused formatting and Chromium checks across eight widths from 320 to 1920px. Tested mouse, keyboard and emulated touch input.
 - **Limitations.** The two CSS silhouettes match the supplied WAADI shots. Replace those rules when changing the source photos. Other products use their existing imagery or fallback.
 - **Suggested commit.** `feat: compact the homepage hero and add a horizontal product carousel`
+
+## 2026-12-30 — Five featured products
+
+- Expanded the catalogue from eight to 15 entries. The first five products each have a distinct image. The remaining ten reuse two shuffled copies of the five images, assigned once to keep listings consistent.
+- Added three transparent reference-based mockups under `src/assets/products/sets/`. Moved the WAADI silhouettes to shared product rendering so they also work on reused photos.
+- Verified the production build, lint, five-slide wraparound at four widths, three catalogue pages and all 15 product detail images. Vite flagged a 500.51 kB minified chunk.
+- Packaging text and repeated imagery are illustrative. The silver set retains a watermark.

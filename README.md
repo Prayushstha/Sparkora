@@ -26,7 +26,7 @@ Open `/login` with a fictional email such as `mira@example.test` and a made-up p
 
 Try saving a product with the heart button, adding a fictional address and choosing a preferred delivery method in Settings. Use Buy now or check out from the bag. Select the saved address, enter fictional contact details and choose a simulated payment method. Follow View order on the confirmation to see its tracking timeline.
 
-Sign-out or refresh clears the demo account, including edits and new orders. The shopping bag persists separately. Confirmation receipts stay with browser history entries and exclude contact and address fields. No real credentials, payments, orders or tracking services are involved. The WAADI items use supplied photographs. Other items use placeholders. Prices, fees, availability and reviews are examples.
+Sign-out or refresh clears the demo account, including edits and new orders. The shopping bag persists separately. Confirmation receipts stay with browser history entries and exclude contact and address fields. No real credentials, payments, orders or tracking services are involved. The carousel uses two original WAADI photos and three transparent mockups adapted from reference images. The catalogue reuses those five images across 15 products. Repeated packaging and the watermarked silver set are for demonstration only. Prices, fees, availability and reviews are examples.
 
 See the [account walkthrough](docs/phases/10-customer-account.md), [authentication](docs/phases/09-authentication.md), [checkout](docs/phases/08-checkout.md), [architecture](docs/ARCHITECTURE.md) and [development log](docs/DEVELOPMENT_LOG.md).
 

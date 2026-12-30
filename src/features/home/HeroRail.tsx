@@ -1,7 +1,7 @@
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, type PointerEvent } from 'react';
 import type { Product } from '../../types/product';
-import { HeroProduct } from './HeroProduct';
+import { ProductImage } from '../products/ProductImage';
 import './hero.css';
 
 type Direction = -1 | 1;
@@ -110,7 +110,7 @@ export function HeroRail({
               }}
               transition={{ duration: reduced ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              <HeroProduct product={item} active={active} />
+              <ProductImage product={item} eager compact={!active} />
             </motion.div>
           );
         })}

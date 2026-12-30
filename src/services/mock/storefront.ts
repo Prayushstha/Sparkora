@@ -9,7 +9,7 @@ export async function getStorefront() {
     questions,
     reviews,
     productReviews,
-    featured: products.slice(0, 3),
+    featured: products.slice(0, 5),
     spotlight: products.find((item) => item.slug === 'waadi-keratin-hair-mask'),
   };
 }

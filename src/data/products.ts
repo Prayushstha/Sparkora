@@ -1,6 +1,9 @@
 import shampoo from '../assets/products/waadi/keratin-shampoo.png';
 import mask from '../assets/products/waadi/keratin-hair-mask.png';
-import type { Category, Product } from '../types/product';
+import blue from '../assets/products/sets/blue.png';
+import silver from '../assets/products/sets/silver.png';
+import beige from '../assets/products/sets/beige.png';
+import type { Category, Product, ProductPhoto } from '../types/product';
 
 export const categories: Record<Category['slug'], Category> = {
   skincare: { slug: 'skincare', name: 'Skincare' },
@@ -8,6 +11,14 @@ export const categories: Record<Category['slug'], Category> = {
   haircare: { slug: 'haircare', name: 'Haircare' },
   fragrance: { slug: 'fragrance', name: 'Fragrance' },
 };
+
+const photos = {
+  shampoo: { src: shampoo, alt: 'Green WAADI shampoo pump bottle' },
+  mask: { src: mask, alt: 'Green WAADI hair mask jar with a yellow lid' },
+  blue: { src: blue, alt: 'Two blue cosmetic bottles and a jar with silver lids' },
+  silver: { src: silver, alt: 'Silver skincare tube and matching cream jar' },
+  beige: { src: beige, alt: 'Beige foundation bottle and primer tube with gold trim' },
+} satisfies Record<string, ProductPhoto>;
 
 // Prices, stock, listing dates and popularity are simulated for every item.
 export const products: Product[] = [
@@ -23,10 +34,7 @@ export const products: Product[] = [
     popularity: 95,
     description:
       'A sulphate-free shampoo from the WAADI Beauty Professional Keratin Care range, in a 500 ml pump bottle.',
-    photo: {
-      src: shampoo,
-      alt: 'WAADI sulphate-free Keratin Shampoo in a green 500 ml pump bottle',
-    },
+    photo: photos.shampoo,
   },
   {
     slug: 'waadi-keratin-hair-mask',
@@ -40,13 +48,53 @@ export const products: Product[] = [
     popularity: 89,
     description:
       'A sulphate-free hair mask from the WAADI Beauty Professional Keratin Care range, in a 500 ml jar.',
-    photo: {
-      src: mask,
-      alt: 'WAADI sulphate-free Keratin Hair Mask in a green 500 ml jar with a yellow lid',
-    },
+    photo: photos.mask,
+  },
+  {
+    slug: 'blue-tide',
+    photo: photos.blue,
+    category: categories.skincare,
+    name: 'Blue Tide Trio',
+    brand: 'Orée Studio',
+    size: '3 pieces',
+    priceNpr: 2950,
+    inStock: true,
+    listedOn: '2026-12-22',
+    popularity: 91,
+    description:
+      'Test Item. Not Real',
+  },
+  {
+    slug: 'silver-moon',
+    photo: photos.silver,
+    category: categories.skincare,
+    name: 'Silver Moon Duo',
+    brand: 'Muse & Clay',
+    size: '2 pieces',
+    priceNpr: 2150,
+    inStock: true,
+    listedOn: '2026-12-23',
+    popularity: 88,
+    description:
+      'Test Item. Not Real',
+  },
+  {
+    slug: 'golden-veil',
+    photo: photos.beige,
+    category: categories.makeup,
+    name: 'Golden Veil Duo',
+    brand: 'Muse & Clay',
+    size: '2 pieces',
+    priceNpr: 2550,
+    inStock: true,
+    listedOn: '2026-12-24',
+    popularity: 85,
+    description:
+      'Test Item. Not Real.',
   },
   {
     slug: 'camellia-dew',
+    photo: photos.shampoo,
     otherSizes: [{ size: '50 ml', priceNpr: 2550, inStock: true }],
     inStock: true,
     listedOn: '2026-11-10',
@@ -58,10 +106,11 @@ export const products: Product[] = [
     priceNpr: 1850,
     finish: 'Dewy',
     description:
-      'A delicate, water-light serum with a soft, luminous finish for your morning ritual.',
+      'Test Item. Not Real.',
   },
   {
     slug: 'petal-veil',
+    photo: photos.mask,
     inStock: true,
     listedOn: '2026-11-11',
     popularity: 83,
@@ -71,10 +120,11 @@ export const products: Product[] = [
     size: '12 ml',
     priceNpr: 1250,
     finish: 'Satin',
-    description: 'A sheer wash of dusty rose for lips and cheeks, with a soft satin finish.',
+    description: 'Test Item. Not Real',
   },
   {
     slug: 'cedar-bloom',
+    photo: photos.beige,
     inStock: false,
     listedOn: '2026-11-12',
     popularity: 65,
@@ -85,10 +135,11 @@ export const products: Product[] = [
     priceNpr: 2450,
     finish: 'Floral woods',
     description:
-      'A fine fragrance mist pairing the warmth of cedar with light, airy white florals.',
+      'Test Item. Not Real',
   },
   {
     slug: 'silk-leaf',
+    photo: photos.mask,
     inStock: true,
     listedOn: '2026-11-13',
     popularity: 79,
@@ -103,6 +154,7 @@ export const products: Product[] = [
 
   {
     slug: 'linen-cream',
+    photo: photos.silver,
     category: categories.skincare,
     name: 'Linen Face Cream',
     brand: 'Muse & Clay',
@@ -115,6 +167,7 @@ export const products: Product[] = [
   },
   {
     slug: 'iris-dusk',
+    photo: photos.beige,
     category: categories.fragrance,
     name: 'Iris Dusk Eau de Parfum',
     brand: 'Atelier Vale',
@@ -124,5 +177,57 @@ export const products: Product[] = [
     listedOn: '2026-12-09',
     popularity: 78,
     description: 'A sample fragrance pairing powdery iris with warm woods.',
+  },
+  {
+    slug: 'rosewater-milk',
+    photo: photos.silver,
+    category: categories.skincare,
+    name: 'Rosewater Milk',
+    brand: 'Orée Studio',
+    size: '100 ml',
+    priceNpr: 1450,
+    inStock: true,
+    listedOn: '2026-12-25',
+    popularity: 82,
+    description: 'A light cleansing milk with a delicate rosewater scent.',
+  },
+  {
+    slug: 'amber-leaf',
+    photo: photos.shampoo,
+    category: categories.fragrance,
+    name: 'Amber Leaf Mist',
+    brand: 'Atelier Vale',
+    size: '50 ml',
+    priceNpr: 2050,
+    inStock: true,
+    listedOn: '2026-12-26',
+    popularity: 79,
+    description: 'A warm amber fragrance with notes of fig leaf and cedar.',
+  },
+  {
+    slug: 'silk-rinse',
+    photo: photos.blue,
+    category: categories.haircare,
+    name: 'Silk Rinse Conditioner',
+    brand: 'Orée Studio',
+    size: '250 ml',
+    priceNpr: 1650,
+    inStock: true,
+    listedOn: '2026-12-27',
+    popularity: 76,
+    description: 'A creamy rinse with a subtle pear and white tea scent.',
+  },
+  {
+    slug: 'poppy-blush',
+    photo: photos.blue,
+    category: categories.makeup,
+    name: 'Poppy Cream Blush',
+    brand: 'Muse & Clay',
+    size: '15 ml',
+    priceNpr: 950,
+    inStock: true,
+    listedOn: '2026-12-28',
+    popularity: 73,
+    description: 'A blendable cream blush in a soft coral shade.',
   },
 ];
