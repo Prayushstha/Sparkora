@@ -101,3 +101,19 @@
 - **Verification.** TypeScript, ESLint, changed-file formatting, build and Chromium checks passed. Checked shared stock, branch visibility, order updates, staff assignment and sample reports.
 - **Known issues.** Roles and transactions are illustrative. A refresh restores sample data. Static hosting requires a deep-link fallback.
 - **Suggested commit.** `feat: implement central administration dashboard prototype`
+
+## 2026-12-30 — Homepage audit refinements
+
+- **Work.** Reserved storefront scroll clearance for the sticky header, aligned hero controls to the tallest slide and distinguished selected carousel marks from hover. Added a brass sprig, brought the mobile photograph 40px higher at 390px and capped the inner category and product grids at 1600px.
+- **Files.** Updated `src/index.css`, `src/components/header/header.tsx` and the hero, shared carousel controls and shopping sections in `src/features/home/`.
+- **Verification.** TypeScript, ESLint, changed-file Prettier and production build passed. Chromium repeated clicks at a fixed coordinate across all three slides at seven widths in both themes. Forward and reverse keyboard traversal at 360, 390 and 1440px found no fully obscured main controls.
+- **Limitations.** Physical touch and screen reader checks remain outstanding.
+- **Suggested commit.** `fix: refine homepage composition and keep focus and carousel controls visible`
+
+## 2026-12-30 — Compact featured carousel
+
+- **Work.** HeroCarousel reserves two title lines and three description lines within fixed responsive heights. HeroRail supports side preview hover, click, dragging, touch and keyboard controls. The original product files remain intact.
+- **Files.** Updated `src/features/home/HeroCarousel.tsx` and added `src/features/home/HeroRail.tsx` and `src/features/home/hero.css`.
+- **Verification.** TypeScript build, lint, focused formatting and Chromium checks across eight widths from 320 to 1920px. Tested mouse, keyboard and emulated touch input.
+- **Limitations.** The two CSS silhouettes match the supplied WAADI shots. Replace those rules when changing the source photos. Other products use their existing imagery or fallback.
+- **Suggested commit.** `feat: compact the homepage hero and add a horizontal product carousel`

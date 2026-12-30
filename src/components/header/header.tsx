@@ -145,7 +145,7 @@ export function SiteHeader(props: ThemeProps) {
   const [panel, setPanel] = useState<Panel | null>(null);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-surface">
+    <header className="storefront-header sticky top-0 z-30 border-b border-border bg-surface">
       <div className="grid min-h-18 grid-cols-[1fr_auto_1fr] items-center px-gutter lg:min-h-22">
         <button
           className="icon-button -ml-2 justify-self-start lg:hidden"

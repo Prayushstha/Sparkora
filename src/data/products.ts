@@ -14,7 +14,7 @@ export const products: Product[] = [
   {
     slug: 'waadi-keratin-shampoo',
     category: categories.haircare,
-    name: 'Keratin Shampoo',
+    name: 'WAADI Keratin Shampoo',
     brand: 'WAADI',
     size: '500 ml',
     priceNpr: 1350,
@@ -31,7 +31,7 @@ export const products: Product[] = [
   {
     slug: 'waadi-keratin-hair-mask',
     category: categories.haircare,
-    name: 'Keratin Hair Mask',
+    name: 'WAADI Keratin Hair Mask',
     brand: 'WAADI',
     size: '500 ml',
     priceNpr: 1550,

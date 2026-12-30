@@ -51,6 +51,14 @@
 }
 
 @layer base {
+  /* Keep the focus ring clear of the sticky storefront header. */
+  html:has(.storefront-header) {
+    scroll-padding-top: 5rem;
+    @variant lg {
+      scroll-padding-top: 6rem;
+    }
+  }
+
   html:has(dialog:modal) {
     overflow: hidden;
   }

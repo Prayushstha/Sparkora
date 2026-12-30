@@ -1,0 +1,13 @@
+.hero-rail {
+  cursor: grab;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.hero-rail:active {
+  cursor: grabbing;
+}
+.hero-rail .product-media {
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  place-items: center;
+}

@@ -29,7 +29,7 @@ export function CarouselControls({
             className="group grid h-11 w-8 cursor-pointer place-items-center"
             onClick={() => select(i)}
           >
-            <span className="h-0.5 w-7 bg-control/40 group-hover:bg-primary group-aria-current:bg-primary" />
+            <span className="h-0.5 w-7 rounded-full bg-control transition-colors group-hover:bg-primary group-aria-current:h-1 group-aria-current:bg-primary" />
           </button>
         ))}
       </div>

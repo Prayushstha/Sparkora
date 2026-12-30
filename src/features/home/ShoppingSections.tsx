@@ -9,7 +9,7 @@ const icons = { skincare: Droplets, makeup: Brush, haircare: Wind, fragrance: Fl
 
 export function CategorySection({ categories }: { categories: Category[] }) {
   return (
-    <section className="px-gutter pt-14">
+    <section className="mx-auto max-w-[108rem] px-gutter pt-14">
       <h2>Shop by category</h2>
       <div className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-6">
         {categories.map(({ slug, name }) => {
@@ -35,13 +35,16 @@ export function CategorySection({ categories }: { categories: Category[] }) {
 
 export function PopularProducts({ products }: { products: Product[] }) {
   return (
-    <section className="px-gutter py-section">
+    <section className="mx-auto max-w-[108rem] px-gutter py-section">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2>Popular products</h2>
           <p className="mt-2 text-sm text-muted">Sample products and prices</p>
         </div>
-        <Link className="text-sm font-semibold underline underline-offset-4" to="/shop">
+        <Link
+          className="inline-flex min-h-control items-center text-sm font-semibold underline underline-offset-4"
+          to="/shop"
+        >
           View all
         </Link>
       </div>
