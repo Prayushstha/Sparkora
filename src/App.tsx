@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Outlet, useLocation } from 'react-router';
+import { Outlet, useLocation, useMatch } from 'react-router';
 import './App.css';
 import { SiteFooter } from './components/footer/SiteFooter';
 import { SiteHeader } from './components/header/header';
@@ -15,6 +15,9 @@ function App() {
   const [session, setSession] = useState<CustomerAccount | null>(null);
   const [isDark, setIsDark] = useState(() => document.documentElement.dataset.theme === 'dark');
   const { key } = useLocation();
+  const seller = useMatch('/seller/*');
+  const admin = useMatch('/admin/*');
+  const dashboard = seller || admin;
   const main = useRef<HTMLElement>(null);
   const previousKey = useRef(key);
 
@@ -59,16 +62,22 @@ function App() {
         >
           Skip to content
         </a>
-        <SiteHeader theme={isDark} onToggleTheme={() => setIsDark(toggleTheme() === 'dark')} />
+        {!dashboard && (
+          <SiteHeader theme={isDark} onToggleTheme={() => setIsDark(toggleTheme() === 'dark')} />
+        )}
         <main
           id="main"
           ref={main}
           tabIndex={-1}
-          className="grid flex-1 scroll-mt-24 items-center focus:outline-none"
+          className={
+            dashboard
+              ? 'min-w-0 flex-1 focus:outline-none'
+              : 'grid flex-1 scroll-mt-24 items-center focus:outline-none'
+          }
         >
           <Outlet context={data} />
         </main>
-        <SiteFooter />
+        {!dashboard && <SiteFooter />}
       </CartProvider>
     </AuthContext.Provider>
   );

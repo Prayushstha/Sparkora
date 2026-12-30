@@ -15,7 +15,7 @@ The pathless parent route renders `App` as the storefront layout. Its `Outlet` c
 | `/checkout`                                                    | Validated mock checkout for a bag or Buy now selection |
 | `/order-confirmation`                                          | Mock receipt or missing-receipt state                  |
 | `/about`, `/brands`                                            | Retailer introduction and directory placeholder        |
-| `/contact`, `/stores`, `/policies`                             | Pending business details and policy status             |
+| `/contact`, `/stores`, `/policies`                             | Local enquiry, sample branches and policy status       |
 | `/login`, `/register`                                          | Frontend-only sign-in and registration                 |
 | `/forgot-password`                                             | Simulated recovery and reset                           |
 | `/account`                                                     | Account overview and sign-out                          |
@@ -92,3 +92,11 @@ The first implementation is `getStorefront` in `src/services/mock/storefront.ts`
 ## Tooling
 
 `tsconfig.json` references strict browser and Node projects. ESLint applies React Hooks and Fast Refresh rules to source files and Node globals to tooling. Prettier owns formatting. The generated npm lockfile and build output are excluded from formatting.
+
+## Business information
+
+BranchProvider surrounds the routes. Its in-memory list starts with getBranches from `src/services/branchService.ts`. The locator and enquiry form share branch IDs. Only the selected ID travels in the URL. See [Phase 11](phases/11-branch-discovery.md).
+
+## Retail dashboards
+
+RetailProvider inside BranchProvider keeps sample management records alive across client-side navigation. App keeps the customer session and cart mounted while DashboardLayout replaces the storefront header and footer. The dashboard stylesheet follows controls in `src/index.css`. Tables scroll locally on narrow screens. Seller pages use the branch ID supplied through outlet context. See [Phase 12](phases/12-seller-dashboard.md).

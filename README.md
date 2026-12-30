@@ -66,16 +66,16 @@ The visual identity is provisional and may evolve during development.
 - [x] Wishlist
 - [x] Customer reviews
 - [x] Frequently asked questions
-- [ ] Store and contact information
+- [x] Store and contact information (sample)
 
 ### Seller and Branch Management
 
-- [ ] Seller dashboard
-- [ ] Product management
-- [ ] Branch-specific inventory
-- [ ] Order management
-- [ ] Stock availability tracking
-- [ ] Sales overview
+- [x] Seller dashboard
+- [x] Product management
+- [x] Branch-specific inventory
+- [x] Order management
+- [x] Stock availability tracking
+- [x] Sales overview
 
 ### Central Administration
 
@@ -148,7 +148,7 @@ Sparkora
 - **08** — Simulated checkout and order confirmation (implemented)
 - **09** — Authentication interface (implemented)
 - **10** — Customer account (implemented)
-- **11** — Store and business information
+- **11** — Store and business information (implemented)
 - **12–13** — Seller and administration dashboards
 - **14–15** — Motion, accessibility, responsive refinement and final audit
 

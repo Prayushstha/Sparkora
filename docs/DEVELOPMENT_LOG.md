@@ -79,3 +79,17 @@
 - **Verification.** TypeScript, ESLint, changed-file Prettier and production build passed. Chromium exercised eight widths, both themes, account flows, guest checkout and authentication.
 - **Known issues.** Session changes expire on sign-out or reload. Tracking is simulated. Three unrelated files retain formatting differences.
 - **Suggested commit.** `feat: implement customer account orders wishlist and settings`
+
+## 2026-12-30 — Phase 11 — Store and business information
+
+- **Work and files.** Added StoresPage, ContactPage, branch data, type, service and provider. Updated routes, README and architecture. See the [walkthrough](phases/11-branch-discovery.md).
+- **Verification.** TypeScript, ESLint, changed-file formatting, build and Chromium checks of filters, validation and network traffic passed.
+- **Known issues.** Locations are fictional. Enquiries remain local.
+- **Suggested commit.** `feat: implement branch discovery and business information`
+
+## 2026-12-30 — Phase 12 — Seller dashboard
+
+- **Work and files.** Added DashboardLayout, retail types, mock service, shared retail components and seller pages. Updated routing, App, footer, styles, README and architecture. See the [walkthrough](phases/12-seller-dashboard.md).
+- **Verification.** TypeScript, ESLint, changed-file formatting, build and Chromium checks passed. Verified branch isolation, navigation, filters, edits and delivered revenue.
+- **Known issues.** Sample data resets on reload and runs separately from customer purchases.
+- **Suggested commit.** `feat: implement branch seller dashboard prototype`

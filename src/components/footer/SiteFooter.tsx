@@ -45,9 +45,14 @@ export function SiteFooter() {
           </p>
         </div>
       </div>
-      <div className="flex items-center justify-between border-t border-on-footer/25 pt-5 text-xs text-on-footer/80">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-on-footer/25 pt-5 text-xs text-on-footer/80">
         <small className="text-xs">© {new Date().getFullYear()} Sparkora</small>
-        <span>Storefront preview</span>
+        <Link className="underline" to="/admin">
+          Admin demo
+        </Link>
+        <Link className="underline" to="/seller">
+          Seller demo
+        </Link>
       </div>
     </footer>
   );

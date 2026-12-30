@@ -1,0 +1,72 @@
+@layer components {
+  .desk {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .desk aside {
+    --focus: var(--on-footer);
+  }
+  .desk :is(h1, h2, h3) {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .desk h1 {
+    font-size: 1.75rem;
+  }
+  .desk h2 {
+    font-size: 1.05rem;
+  }
+  .desk h3 {
+    font-size: 0.9rem;
+  }
+  .desk .field {
+    font-size: 0.875rem;
+    min-width: 0;
+  }
+  .desk .panel {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+  }
+  .desk table {
+    width: 100%;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .desk :is(th, td) {
+    padding: 0.8rem 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .desk th {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .desk tr:last-child td {
+    border: 0;
+  }
+  .desk .action {
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--primary);
+    font-weight: 600;
+    min-height: 2.5rem;
+  }
+  .desk .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+  }
+  .desk .editor {
+    display: grid;
+    gap: 1rem;
+    max-width: 36rem;
+  }
+  .desk label .field {
+    margin-top: 0.35rem;
+  }
+}

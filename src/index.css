@@ -3,6 +3,7 @@
 @import '@fontsource-variable/cormorant-garamond';
 @import './styles/theme.css';
 @import './styles/controls.css';
+@import './layouts/dashboard.css';
 
 @layer base {
   body {
