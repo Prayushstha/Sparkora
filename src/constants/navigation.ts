@@ -9,8 +9,7 @@ export const pages = {
     path: '/shop',
     label: 'Shop',
     title: 'Shop all',
-    description:
-      'The catalogue is empty. Products and prices will appear here once the collection is ready.',
+    description: 'Browse sample products and prices.',
   },
   brands: {
     path: '/brands',

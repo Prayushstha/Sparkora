@@ -23,3 +23,11 @@
 - **Verification.** TypeScript, ESLint, changed-file Prettier and production build passed. Chromium checks covered seven widths, navigation, page search, dialog dismissal, focus, theme persistence and 404 recovery.
 - **Known issues.** Preview destinations contain no products or customer data. Business details are pending. Three untouched files still differ from repository formatting.
 - **Suggested commit.** `feat: implement responsive site header footer and layouts`
+
+## 2026-12-30 — Phase 04 — Homepage
+
+- **Work.** Implemented the seven homepage sections, manual carousels, product cards and placeholders, sample category and product destinations, and in-memory bag additions. Added Motion for hero transitions.
+- **Files.** Updated `package.json`, `package-lock.json`, `src/App.tsx`, `src/app/router.tsx`, `src/components/header/`, `src/constants/navigation.ts`, `src/pages/homepage/homepage.tsx`, README, architecture and this log. Added `src/pages/storefront/SamplePage.tsx`, `src/features/home/`, `src/features/products/`, `src/data/`, `src/services/`, `src/types/product.ts` and the [Phase 04 walkthrough](phases/04-homepage.md).
+- **Verification.** TypeScript, ESLint, changed-file Prettier and build passed. Chromium checks covered seven widths, carousels, sample routes, bag additions, keyboard FAQs, reduced motion and image fallback.
+- **Known issues.** No supplied photos or visual references were available. The sample bag resets on refresh. Three untouched files have existing formatting differences.
+- **Suggested commit.** `feat: implement Sparkora homepage and featured product sections`

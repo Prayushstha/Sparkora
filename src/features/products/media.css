@@ -1,0 +1,17 @@
+.product-media {
+  --media: color-mix(in srgb, var(--primary) 18%, var(--background));
+  background: var(--media);
+  color: var(--primary);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.product-media[data-category='makeup'] {
+  --media: color-mix(in srgb, var(--danger) 10%, var(--background));
+}
+.product-media[data-category='fragrance'] {
+  --media: color-mix(in srgb, var(--accent) 24%, var(--background));
+}
+.product-media[data-category='haircare'] {
+  --media: color-mix(in srgb, var(--surface) 55%, var(--background));
+}

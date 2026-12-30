@@ -6,11 +6,11 @@ Sparkora is a frontend prototype for a multi-brand, multi-branch cosmetics retai
 
 ## Project Status
 
-**Phase 03 — Shared layout and navigation**
+**Phase 04 — Homepage**
 
-Open `/` to explore the responsive header and footer. Search finds site pages. The bag is empty and the account is a guest preview. The theme choice persists locally. Product browsing, checkout, authentication and confirmed business details are pending.
+Open `/` to browse four sample products, switch featured items, explore categories, read fictional reviews and expand FAQs. Product and category links open basic previews. Additions to the sample bag survive navigation and clear on reload. Products, brands and NPR prices are illustrative. Marked placeholders reserve space for supplied photography. Search still finds site pages only.
 
-See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md) and the [Phase 03 walkthrough](docs/phases/03-shared-layout.md).
+See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md) and the [Phase 04 walkthrough](docs/phases/04-homepage.md).
 
 ## Design Direction
 
@@ -46,10 +46,10 @@ The visual identity is provisional and may evolve during development.
 
 - [x] Responsive navigation
 - [x] Light and dark themes
-- [ ] Animated product hero carousel
-- [ ] Product categories
-- [ ] Popular products showcase
-- [ ] Interactive product spotlight
+- [x] Animated product hero carousel
+- [x] Product categories
+- [x] Popular products showcase
+- [x] Interactive product spotlight
 - [ ] Product catalogue
 - [ ] Product search, filtering and sorting
 - [ ] Individual product details
@@ -59,8 +59,8 @@ The visual identity is provisional and may evolve during development.
 - [ ] Customer profile
 - [ ] Order history and tracking
 - [ ] Saved delivery addresses
-- [ ] Customer reviews
-- [ ] Frequently asked questions
+- [x] Customer reviews
+- [x] Frequently asked questions
 - [ ] Store and contact information
 
 ### Seller and Branch Management
@@ -84,20 +84,20 @@ Seller and administration requirements are subject to further planning.
 
 ## Technology Stack
 
-| Layer                       | Technology             |
-| --------------------------- | ---------------------- |
-| Language                    | TypeScript             |
-| Frontend                    | React                  |
-| Build Tool                  | Vite                   |
-| Styling                     | Tailwind CSS, CSS      |
-| Routing                     | React Router           |
-| Icons                       | Lucide React           |
-| Tooling                     | ESLint, Prettier       |
-| Planned animation libraries | Motion, GSAP as needed |
-| Future backend              | Node.js, Express.js    |
-| Future database             | PostgreSQL             |
-| Version Control             | Git, GitHub            |
-| UI/UX Design                | Figma                  |
+| Layer           | Technology          |
+| --------------- | ------------------- |
+| Language        | TypeScript          |
+| Frontend        | React               |
+| Build Tool      | Vite                |
+| Styling         | Tailwind CSS, CSS   |
+| Routing         | React Router        |
+| Icons           | Lucide React        |
+| Tooling         | ESLint, Prettier    |
+| Animation       | Motion for React    |
+| Future backend  | Node.js, Express.js |
+| Future database | PostgreSQL          |
+| Version Control | Git, GitHub         |
+| UI/UX Design    | Figma               |
 
 Additional libraries will be introduced as development requirements become clearer.
 
@@ -137,7 +137,7 @@ Sparkora
 - **01** — Project foundation and architecture (implemented)
 - **02** — Design system and theme (implemented)
 - **03** — Shared layout and navigation (implemented)
-- **04** — Homepage
+- **04** — Homepage (implemented using mock data)
 - **05–08** — Catalogue, search, product details, cart and simulated checkout
 - **09–11** — Mock authentication, customer account and branch information
 - **12–13** — Seller and administration dashboards

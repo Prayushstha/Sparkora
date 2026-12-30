@@ -6,21 +6,24 @@ Vite serves `index.html`. Its module script loads `src/main.tsx`, which verifies
 
 The pathless parent route renders `App` as the storefront layout. Its `Outlet` changes while the header, main landmark and footer stay mounted. Unknown paths render `NotFoundPage` inside the same shell. A static host would need to serve the app entry for deep links.
 
-| Paths                              | Current content                             |
-| ---------------------------------- | ------------------------------------------- |
-| `/`, `/about`                      | Temporary preview and retailer introduction |
-| `/shop`, `/brands`                 | Empty catalogue and brand directory         |
-| `/contact`, `/stores`, `/policies` | Pending business details and policy status  |
-| `/account`                         | Guest status                                |
+| Paths                              | Current content                                 |
+| ---------------------------------- | ----------------------------------------------- |
+| `/`                                | Seven-section homepage                          |
+| `/shop`, `/shop/:category`         | All samples or one category                     |
+| `/product/:slug`                   | Single sample summary                           |
+| `/about`, `/brands`                | Retailer introduction and directory placeholder |
+| `/contact`, `/stores`, `/policies` | Pending business details and policy status      |
+| `/account`                         | Guest status                                    |
 
-`src/constants/navigation.ts` defines the page paths, labels, headings and descriptions. `src/app/router.tsx` maps these records to `PreviewPage` in `src/pages/storefront/PreviewPage.tsx`. Replace each preview route as the corresponding page arrives. Keep one route per path and reuse its navigation metadata. The existing empty modules under `src/pages/homepage/` and `src/pages/products/` remain unused.
+`src/app/router.tsx` routes Home, Shop and product links through `src/pages/storefront/SamplePage.tsx`. The remaining page records in `src/constants/navigation.ts` render through `PreviewPage`. Unknown categories and product slugs use the shared 404.
 
 ## Component and state ownership
 
 - `src/App.tsx` manages appearance, focus and scroll on navigation. A skip link targets the main landmark.
 - `src/components/header/header.tsx` owns a single active dialog. The native dialog handles modal focus and Escape. `NavLinks.tsx` shares primary links across breakpoints. `SearchOverlay.tsx` filters page names locally and discards the query on close.
 - `src/components/footer/SiteFooter.tsx` groups links from the same page records. Footer colors and the dialog backdrop use semantic tokens in `src/styles/theme.css`.
-- The bag count is zero until the cart phase. No global store or business data service is needed for these previews.
+- The sample list lives in `App`. `AddSampleContext` passes an append callback to product actions. The header reads the list for its count and preview. Refresh clears it. Replace this with the cart feature in Phase 07.
+- `src/pages/homepage/homepage.tsx` composes sections from `src/features/home/`. Each carousel owns its selection. Native details elements manage FAQ disclosure. See the [homepage walkthrough](phases/04-homepage.md) for files and interactions.
 
 ## Design system
 
@@ -38,7 +41,7 @@ The pathless parent route renders `App` as the storefront layout. Its `Outlet` c
 
 ## Mock service conventions
 
-Introduce these modules alongside their first consumer. The current routes have no domain data.
+The first implementation is `getStorefront` in `src/services/mock/storefront.ts`, exported via `src/services/storefrontService.ts`. It reads `src/data/products.ts` and `src/data/home.ts`. The `useStorefront` hook in `src/features/products/` loads the snapshot and ignores late completions after unmount. The route handles loading, failure and empty data. Replace the public service export when an API is available.
 
 1. Define shared domain types in `src/types/` and import them with `import type`. Keep component-only props local.
 2. Put clearly identified demonstration records in `src/data/`. Only mock implementations in `src/services/mock/` should read these fixtures.

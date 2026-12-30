@@ -1,3 +1,4 @@
+import type { Product } from '../../types/product';
 import { Menu, Moon, Search, ShoppingBag, Sun, UserRound, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
@@ -5,15 +6,19 @@ import { pages } from '../../constants/navigation';
 import { NavLinks } from './NavLinks';
 import { SearchOverlay } from './SearchOverlay';
 
-interface NavbarProps {
+interface ThemeProps {
   theme: boolean;
   onToggleTheme: () => void;
+}
+
+interface NavbarProps extends ThemeProps {
+  samples: Product[];
 }
 
 const titles = { menu: 'Menu', search: 'Search Sparkora', bag: 'Shopping bag' };
 type Panel = keyof typeof titles;
 
-function ThemeButton({ theme, onToggleTheme }: NavbarProps) {
+function ThemeButton({ theme, onToggleTheme }: ThemeProps) {
   const Icon = theme ? Sun : Moon;
   return (
     <button
@@ -30,6 +35,7 @@ function ThemeButton({ theme, onToggleTheme }: NavbarProps) {
 function HeaderDialog({
   panel,
   onClose,
+  samples,
   ...themeProps
 }: NavbarProps & { panel: Panel; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -89,7 +95,20 @@ function HeaderDialog({
       {panel === 'search' && <SearchOverlay />}
       {panel === 'bag' && (
         <>
-          <p className="mb-6 text-muted">Your shopping bag is empty.</p>
+          {samples.length ? (
+            <>
+              <p className="text-muted">Sample bag · Clears on refresh</p>
+              <ul className="my-5">
+                {samples.map((item, i) => (
+                  <li className="border-b border-border py-2" key={i}>
+                    {item.name} · {item.size}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="mb-6 text-muted">Your shopping bag is empty.</p>
+          )}
           <Link className="button" to={pages.shop.path}>
             Visit shop
           </Link>
@@ -101,9 +120,10 @@ function HeaderDialog({
 
 function NavActions({
   openPanel,
+  samples,
   ...themeProps
 }: NavbarProps & { openPanel: (panel: Panel) => void }) {
-  const quantity = 0;
+  const quantity = samples.length;
   return (
     <div className="flex items-center justify-self-end">
       <button
@@ -125,7 +145,7 @@ function NavActions({
       <button
         className="icon-button relative"
         type="button"
-        aria-label={`Shopping bag, ${quantity} items`}
+        aria-label={`Shopping bag, ${quantity} ${quantity === 1 ? 'item' : 'items'}`}
         aria-haspopup="dialog"
         onClick={() => openPanel('bag')}
       >
