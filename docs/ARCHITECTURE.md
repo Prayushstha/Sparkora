@@ -13,9 +13,15 @@ The fallback is client-side. A future static host must serve the app entry on de
 
 ## Component and state ownership
 
-`App` imports `src/App.css` and passes its boolean theme state and setter to `SiteHeader` in `src/components/header/header.tsx`. The header owns mobile menu visibility. Both reset on remount. The current Home anchor reloads the document. No global store is needed.
+`App` imports `src/App.css` and passes a boolean and an `onToggleTheme` callback to `SiteHeader` in `src/components/header/header.tsx`. The header owns menu visibility. The Home anchor reloads the document, resetting the menu. No global store is needed.
 
-Tailwind runs through `@tailwindcss/vite` in `vite.config.ts`. The CSS entry is `src/index.css`, also used by the Prettier plugin to order utilities. Existing global styles respond to system appearance independently of the header toggle. Olive Atelier tokens and fonts are planned for Phase 02.
+## Design system
+
+- `src/main.tsx` sets the document's `data-theme` before React renders. `src/styles/theme.ts` reads a valid `sparkora.theme` choice from local storage or checks system appearance at startup. The header callback updates the document, preference and React icon state. With storage blocked, the selection lasts until reload. The 404 route inherits the theme.
+- `src/index.css` imports Tailwind, both variable fonts, tokens and component styles. Tailwind runs through `@tailwindcss/vite`. The Prettier plugin reads this same entry.
+- Edit `src/styles/theme.css` to change the palette for both appearances. Tailwind's `@theme inline` maps utilities such as `bg-surface` and `text-foreground` to the active CSS variables. Use `text-on-primary` on primary or secondary fills. Reserve brass for decoration. The dark palette is provisional.
+- Use Manrope for interface text, Cormorant Garamond for headings and the temporary wordmark. Keep the default Tailwind quarter-rem spacing scale for small gaps. Use `px-gutter` for page edges, `py-section` between sections, `rounded-control` for controls and `rounded-panel` for grouped content.
+- `src/styles/controls.css` styles native elements and React Router links. See the [control and feedback examples](phases/02-design-system.md#component-breakdown). The original `src/App.css` remains for starter selectors. Prefer semantic utilities for new work.
 
 ## Where new code belongs
 

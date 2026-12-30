@@ -1,11 +1,11 @@
-import { useState } from 'react'
-import './App.css'
-import { SiteHeader } from './components/header/header'
+import { useState } from 'react';
+import './App.css';
+import { SiteHeader } from './components/header/header';
+import { toggleTheme } from './styles/theme';
 
 function App() {
-  const [theme,setTheme] = useState<boolean>(false);
-  return (
-    <SiteHeader theme={theme} setTheme={setTheme} />
-  )
+  const [isDark, setIsDark] = useState(() => document.documentElement.dataset.theme === 'dark');
+
+  return <SiteHeader theme={isDark} onToggleTheme={() => setIsDark(toggleTheme() === 'dark')} />;
 }
-export default App
+export default App;

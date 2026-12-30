@@ -1,0 +1,96 @@
+@layer components {
+  .button,
+  .icon-button,
+  .field {
+    min-height: var(--spacing-control);
+    border-radius: var(--radius-control);
+    transition:
+      color var(--default-transition-duration),
+      background-color var(--default-transition-duration),
+      border-color var(--default-transition-duration);
+  }
+
+  .button,
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .button {
+    padding: 0.625rem 1.25rem;
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .button:where(:hover, :active):not(:disabled) {
+    background: var(--secondary);
+  }
+
+  .icon-button {
+    width: var(--spacing-control);
+  }
+
+  .icon-button:where(:hover, :active):not(:disabled) {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--control-border);
+    background: var(--surface);
+    color: var(--foreground);
+    font-size: 1rem;
+  }
+
+  .field::placeholder,
+  .field input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  .field:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .field input:focus {
+    outline: none;
+  }
+
+  .field[aria-invalid='true'],
+  .field:has([aria-invalid='true']) {
+    border-color: var(--danger);
+  }
+
+  :is(.button, .icon-button, .field):disabled,
+  .field:has(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+@layer components {
+  .feedback {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .feedback[role='alert'] {
+    color: var(--danger);
+  }
+
+  .feedback[data-state='empty'] {
+    padding: var(--spacing-section) var(--spacing-gutter);
+    text-align: center;
+    font-size: 1rem;
+  }
+}

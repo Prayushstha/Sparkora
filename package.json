@@ -13,6 +13,8 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
