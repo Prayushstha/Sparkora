@@ -6,15 +6,16 @@ Vite serves `index.html`. Its module script loads `src/main.tsx`, which verifies
 
 The pathless parent route renders `App` as the storefront layout. Its `Outlet` changes while the header, main landmark and footer stay mounted. Unknown paths render `NotFoundPage` inside the same shell. A static host would need to serve the app entry for deep links.
 
-| Paths                              | Current content                                 |
-| ---------------------------------- | ----------------------------------------------- |
-| `/`                                | Seven-section homepage                          |
-| `/shop`, `/shop/:category`         | Paginated and filterable product catalogue      |
-| `/search`                          | Product and brand search with catalogue filters |
-| `/product/:slug`                   | Single sample summary                           |
-| `/about`, `/brands`                | Retailer introduction and directory placeholder |
-| `/contact`, `/stores`, `/policies` | Pending business details and policy status      |
-| `/account`                         | Guest status                                    |
+| Paths                              | Current content                                        |
+| ---------------------------------- | ------------------------------------------------------ |
+| `/`                                | Seven-section homepage                                 |
+| `/shop`, `/shop/:category`         | Paginated and filterable product catalogue             |
+| `/search`                          | Product and brand search with catalogue filters        |
+| `/product/:slug`                   | Product gallery, purchasing controls and related items |
+| `/checkout`                        | Read-only bag or Buy now selection preview             |
+| `/about`, `/brands`                | Retailer introduction and directory placeholder        |
+| `/contact`, `/stores`, `/policies` | Pending business details and policy status             |
+| `/account`                         | Guest status                                           |
 
 `src/app/router.tsx` routes Home, Shop, search and product links through `src/pages/storefront/SamplePage.tsx`. The remaining page records in `src/constants/navigation.ts` render through `PreviewPage`. Unknown categories and product slugs use the shared 404.
 
@@ -23,16 +24,24 @@ The pathless parent route renders `App` as the storefront layout. Its `Outlet` c
 - `src/App.tsx` manages appearance, focus and scroll on navigation. A skip link targets the main landmark.
 - `src/components/header/header.tsx` owns a single active dialog. The native dialog handles modal focus and Escape. `NavLinks.tsx` shares primary links across breakpoints. `SearchOverlay.tsx` suggests products and pages. Submitting opens the full results route.
 - `src/components/footer/SiteFooter.tsx` groups links from the same page records. Footer colors and the dialog backdrop use semantic tokens in `src/styles/theme.css`.
-- The sample list lives in `App`. `AddSampleContext` passes an append callback to product actions. The header reads the list for its count and preview. Refresh clears it. Replace this with the cart feature in Phase 07.
+- `CartProvider` in `src/features/cart/CartProvider.tsx` wraps the persistent layout and owns the guest cart and its native dialog. `useCart` connects the header, product actions, drawer and checkout preview to the same state.
 - `src/pages/homepage/homepage.tsx` composes sections from `src/features/home/`. Each carousel owns its selection. Native details elements manage FAQ disclosure. See the [homepage walkthrough](phases/04-homepage.md) for files and interactions.
+
+## Product details and guest cart
+
+`App` loads the storefront before mounting the cart. React Router outlet context makes the same snapshot available to product, catalogue and summary pages. `SamplePage` resolves the URL slug and renders `ProductPage` or the shared 404. The gallery and purchase options keep the active photograph, size and proposed quantity local. See [Phase 06](phases/06-product-details.md).
+
+Cart lines reference a product and a variant. The current catalogue identifies a variant by product slug and size. Use stable backend variant IDs if shades or other options become available. `src/features/cart/cart.ts` validates quantities, merges matching lines and derives subtotals. Only slug, size and quantity are stored in `sparkora.cart.v1`. Restore resolves those fields against current catalogue data. A production order service must independently confirm stock and prices.
+
+`CheckoutPreview` reads the cart or resolves the Buy now parameters against the catalogue without updating the bag. It accepts no personal information. See [Phase 07](phases/07-shopping-cart.md).
 
 ## Catalogue and search
 
-`SamplePage` shares the storefront loading and error states with `CataloguePage`. The URL is the source of truth for applied catalogue state. `src/features/catalogue/catalogue.ts` parses filters, serializes links, matches product text and returns a sorted page without reordering the source array. The header reuses the same text matcher.
+`App` handles storefront loading and errors. `SamplePage` passes the loaded data to `CataloguePage`. The URL is the source of truth for applied catalogue state. `src/features/catalogue/catalogue.ts` parses filters, serializes links, matches product text and returns a sorted page without reordering the source array. The header reuses the same text matcher.
 
 `src/features/catalogue/Filters.tsx` shares one form between the desktop sidebar and mobile modal. Inputs remain drafts until applied. The route key resets draft fields during navigation, including browser history changes. See the [Phase 05 walkthrough](phases/05-product-catalogue.md) for the query parameters.
 
-The original PNGs in `src/assets/products/waadi/` are imported by `src/data/products.ts`. The same records drive the homepage, catalogue and product previews. Keep supplied photos separate from sample pricing and stock. Replace local filtering with server-side queries when inventory and pagination become live.
+The original PNGs in `src/assets/products/waadi/` are imported by `src/data/products.ts`. The same records drive the homepage, catalogue and product detail pages. Keep supplied photos separate from sample pricing and stock. Replace local filtering with server-side queries when inventory and pagination become live.
 
 ## Design system
 

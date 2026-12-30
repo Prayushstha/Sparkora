@@ -1,7 +1,7 @@
 import { ArrowUpRight, Droplets, Brush, Wind, Flower2 } from 'lucide-react';
 import { Link } from 'react-router';
 import type { Product, Category } from '../../types/product';
-import { ProductCard, AddSample } from '../products/ProductCard';
+import { ProductCard, AddToBag } from '../products/ProductCard';
 import { ProductImage } from '../products/ProductImage';
 import { price } from '../products/samples';
 
@@ -79,7 +79,7 @@ export function ProductSpotlight({ product }: { product: Product }) {
             </div>
           ))}
         </dl>
-        <AddSample product={product} />
+        <AddToBag product={product} />
       </div>
     </section>
   );

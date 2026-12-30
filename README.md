@@ -6,13 +6,13 @@ Sparkora is a frontend prototype for a multi-brand, multi-branch cosmetics retai
 
 ## Project Status
 
-**Phase 05 — Product catalogue and search**
+**Phases 06 and 07 — Product details and persistent shopping bag**
 
-Open `/shop` to browse eight catalogue entries or try `/search?q=waadi`. Refine results by category, brand, NPR price range or availability. Applied filters, sorting and pagination survive refresh and can be shared by URL.
+Open `/shop` or search for WAADI. Visit `/product/waadi-keratin-shampoo` to enlarge the supplied photograph. Try `/product/camellia-dew` to compare sample sizes and prices. The guest bag keeps selections in this browser across refreshes when local storage is available.
 
-The WAADI Keratin Shampoo and Keratin Hair Mask use the two supplied photos. Other entries are fictional samples with marked placeholders. All prices, inventory, listing dates and popularity rankings are mock data. The bag still clears on reload and product pages remain short previews.
+The two WAADI products use supplied photographs. Other items use labelled placeholders. Prices, availability, popularity and reviews are demonstration data. Buy now and Checkout lead to a read-only selection summary. No payments or orders are processed.
 
-See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md) and the [Phase 05 walkthrough](docs/phases/05-product-catalogue.md).
+See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md), [product details](docs/phases/06-product-details.md) and the [shopping bag](docs/phases/07-shopping-cart.md).
 
 ## Design Direction
 
@@ -54,8 +54,8 @@ The visual identity is provisional and may evolve during development.
 - [x] Interactive product spotlight
 - [x] Product catalogue
 - [x] Product search, filtering and sorting
-- [ ] Individual product details
-- [ ] Shopping cart drawer
+- [x] Individual product details
+- [x] Shopping cart drawer
 - [ ] Checkout
 - [ ] Customer authentication
 - [ ] Customer profile
@@ -141,7 +141,8 @@ Sparkora
 - **03** — Shared layout and navigation (implemented)
 - **04** — Homepage (implemented using mock data)
 - **05** — Product catalogue and search (implemented)
-- **06–08** — Product details, cart and simulated checkout
+- **06–07** — Product details and persistent guest cart (implemented)
+- **08** — Simulated checkout and order confirmation
 - **09–11** — Mock authentication, customer account and branch information
 - **12–13** — Seller and administration dashboards
 - **14–15** — Motion, accessibility, responsive refinement and final audit

@@ -47,6 +47,7 @@ export const products: Product[] = [
   },
   {
     slug: 'camellia-dew',
+    otherSizes: [{ size: '50 ml', priceNpr: 2550, inStock: true }],
     inStock: true,
     listedOn: '2026-11-10',
     popularity: 97,

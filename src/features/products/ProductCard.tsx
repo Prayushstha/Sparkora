@@ -1,38 +1,40 @@
-import { Check, Plus } from 'lucide-react';
-import { useContext, useEffect, useState } from 'react';
+import { Plus } from 'lucide-react';
+import { useCart } from '../cart/useCart';
+import { quantityLimit, lineKey } from '../cart/cart';
 import { Link } from 'react-router';
-import type { Product } from '../../types/product';
+import type { Product, ProductVariant } from '../../types/product';
 import { ProductImage } from './ProductImage';
-import { AddSampleContext, price } from './samples';
+import { price } from './samples';
 
-export function AddSample({ product }: { product: Product }) {
-  const add = useContext(AddSampleContext);
-  const [added, setAdded] = useState(false);
-  useEffect(() => {
-    if (!added) return;
-    const timeout = window.setTimeout(() => setAdded(false), 1500);
-    return () => window.clearTimeout(timeout);
-  }, [added]);
-  if (!add) throw new Error('Missing sample bag provider');
-  if (!product.inStock)
+export function AddToBag({
+  product,
+  variant = product,
+  quantity = 1,
+}: {
+  product: Product;
+  variant?: ProductVariant;
+  quantity?: number;
+}) {
+  const { lines, add } = useCart();
+  const existing = lines.find(
+    (line) => lineKey(line.product, line.variant) === lineKey(product, variant),
+  );
+  const exceeds = (existing?.quantity ?? 0) + quantity > quantityLimit;
+  if (!variant.inStock || exceeds)
     return (
       <button type="button" className="button w-full px-1" disabled>
-        Out of stock
+        {exceeds ? 'Bag limit reached' : 'Out of stock'}
       </button>
     );
-  const Icon = added ? Check : Plus;
   return (
     <button
       className="button w-full px-2"
       type="button"
       aria-label={`Add ${product.name} to bag`}
-      onClick={() => {
-        add(product);
-        setAdded(true);
-      }}
+      onClick={() => add({ product, variant, quantity })}
     >
-      <Icon size={16} aria-hidden="true" />
-      {added ? 'Added' : 'Add to bag'}
+      <Plus size={16} aria-hidden="true" />
+      Add to bag
     </button>
   );
 }
@@ -54,7 +56,7 @@ export function ProductCard({ product }: { product: Product }) {
           {price(product)} <span className="text-muted">{product.size}</span>
         </p>
       </Link>
-      <AddSample product={product} />
+      <AddToBag product={product} />
     </article>
   );
 }

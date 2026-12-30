@@ -1,7 +1,11 @@
-import { createContext } from 'react';
-import type { Product } from '../../types/product';
+import type { Product, ProductVariant } from '../../types/product';
 
-export const AddSampleContext = createContext<((product: Product) => void) | null>(null);
-export function price(product: Product) {
-  return `NPR ${product.priceNpr.toLocaleString('en-US')}`;
+export function formatNpr(amount: number) {
+  return `NPR ${amount.toLocaleString('en-US')}`;
+}
+export function price(variant: ProductVariant) {
+  return formatNpr(variant.priceNpr);
+}
+export function sizes(product: Product): ProductVariant[] {
+  return [product, ...(product.otherSizes ?? [])];
 }

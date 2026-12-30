@@ -1,0 +1,10 @@
+@media (prefers-reduced-motion: no-preference) {
+  .bag-drawer[open] {
+    animation: open-bag var(--default-transition-duration) var(--default-transition-timing-function);
+  }
+  @keyframes open-bag {
+    from {
+      transform: translateX(100%);
+    }
+  }
+}

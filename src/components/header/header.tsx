@@ -1,9 +1,9 @@
-import type { Product } from '../../types/product';
 import { Menu, Moon, Search, ShoppingBag, Sun, UserRound, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { pages } from '../../constants/navigation';
 import { NavLinks } from './NavLinks';
+import { useCart } from '../../features/cart/useCart';
 import { SearchOverlay } from './SearchOverlay';
 
 interface ThemeProps {
@@ -11,11 +11,7 @@ interface ThemeProps {
   onToggleTheme: () => void;
 }
 
-interface NavbarProps extends ThemeProps {
-  samples: Product[];
-}
-
-const titles = { menu: 'Menu', search: 'Search Sparkora', bag: 'Shopping bag' };
+const titles = { menu: 'Menu', search: 'Search Sparkora' };
 type Panel = keyof typeof titles;
 
 function ThemeButton({ theme, onToggleTheme }: ThemeProps) {
@@ -35,9 +31,8 @@ function ThemeButton({ theme, onToggleTheme }: ThemeProps) {
 function HeaderDialog({
   panel,
   onClose,
-  samples,
   ...themeProps
-}: NavbarProps & { panel: Panel; onClose: () => void }) {
+}: ThemeProps & { panel: Panel; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { key } = useLocation();
   const openedAt = useRef(key);
@@ -93,37 +88,15 @@ function HeaderDialog({
         </>
       )}
       {panel === 'search' && <SearchOverlay />}
-      {panel === 'bag' && (
-        <>
-          {samples.length ? (
-            <>
-              <p className="text-muted">Sample bag · Clears on refresh</p>
-              <ul className="my-5">
-                {samples.map((item, i) => (
-                  <li className="border-b border-border py-2" key={i}>
-                    {item.name} · {item.size}
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <p className="mb-6 text-muted">Your shopping bag is empty.</p>
-          )}
-          <Link className="button" to={pages.shop.path}>
-            Visit shop
-          </Link>
-        </>
-      )}
     </dialog>
   );
 }
 
 function NavActions({
   openPanel,
-  samples,
   ...themeProps
-}: NavbarProps & { openPanel: (panel: Panel) => void }) {
-  const quantity = samples.length;
+}: ThemeProps & { openPanel: (panel: Panel) => void }) {
+  const { count: quantity, openBag } = useCart();
   return (
     <div className="flex items-center justify-self-end">
       <button
@@ -147,12 +120,12 @@ function NavActions({
         type="button"
         aria-label={`Shopping bag, ${quantity} ${quantity === 1 ? 'item' : 'items'}`}
         aria-haspopup="dialog"
-        onClick={() => openPanel('bag')}
+        onClick={openBag}
       >
         <ShoppingBag size={21} />
         <span
           aria-hidden="true"
-          className="absolute top-0.5 right-0.5 grid size-4 place-items-center rounded-full bg-primary text-[0.625rem] font-bold text-on-primary"
+          className="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[0.625rem] font-bold text-on-primary"
         >
           {quantity}
         </span>
@@ -164,7 +137,7 @@ function NavActions({
   );
 }
 
-export function SiteHeader(props: NavbarProps) {
+export function SiteHeader(props: ThemeProps) {
   const [panel, setPanel] = useState<Panel | null>(null);
 
   return (

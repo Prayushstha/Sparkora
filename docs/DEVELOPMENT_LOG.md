@@ -39,3 +39,19 @@
 - **Verification.** TypeScript, ESLint, changed-file Prettier and build passed. Chromium production preview checks passed across eight widths. Both supplied images matched the production assets byte for byte.
 - **Known issues.** Stock, NPR prices, dates and rankings are mock data. Six photos remain pending. Three untouched files still differ from the configured formatting.
 - **Suggested commit.** `feat: implement product catalogue filters sorting and search`
+
+## 2026-12-30 — Phase 06 — Individual product page
+
+- **Work.** Added product galleries, size selection, purchasing controls, disclosures, related items and clearly fictional reviews. Completed alongside Phase 07 by request.
+- **Files.** Updated `src/pages/storefront/SamplePage.tsx`, `src/features/products/`, `src/data/products.ts`, `src/types/product.ts`, `src/services/mock/storefront.ts`, README, architecture and this log. Added `src/pages/storefront/ProductPage.tsx`, `src/components/ui/QuantitySelector.tsx`, `src/data/productReviews.ts` and the [Phase 06 walkthrough](phases/06-product-details.md).
+- **Verification.** Combined TypeScript, ESLint, changed-file formatting and production build passed. Chromium verified responsive layouts, photo enlargement and focus, size and price changes, related cards, unavailable items and Buy now.
+- **Known issues.** One photo per WAADI item. No verified directions or ingredients were supplied. Prices, stock and reviews remain illustrative.
+- **Suggested commit.** `feat: implement reusable product details experience`
+
+## 2026-12-30 — Phase 07 — Shopping cart
+
+- **Work.** Connected a persistent guest bag, responsive drawer, shared quantity controls, subtotal and read-only checkout preview.
+- **Files.** Added `src/features/cart/`, `src/pages/storefront/CheckoutPreview.tsx` and the [Phase 07 walkthrough](phases/07-shopping-cart.md). Updated `src/App.tsx`, `src/app/router.tsx`, `src/components/header/header.tsx`, `src/features/home/ShoppingSections.tsx`, `src/features/products/`, README, architecture and this log.
+- **Verification.** Combined TypeScript, ESLint, changed-file formatting and production build passed. Chromium verified merging, distinct variants, quantity controls, removal, subtotal, refresh, invalid data, storage failure and checkout previews.
+- **Known issues.** Local storage is browser-specific. The prototype caps quantities at 99 per size. Order submission remains pending. The repository-wide formatting check still flags three untouched files.
+- **Suggested commit.** `feat: implement persistent shopping cart and cart drawer`

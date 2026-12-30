@@ -3,17 +3,31 @@ export interface Category {
   name: string;
 }
 
-export interface Product {
+export interface ProductVariant {
+  size: string;
+  priceNpr: number;
+  inStock: boolean;
+}
+
+export interface ProductPhoto {
+  src: string;
+  alt: string;
+  srcSet?: string;
+}
+
+// The catalogue card displays the default size and price.
+export interface Product extends ProductVariant {
   slug: string;
   category: Category;
   name: string;
   brand: string;
-  size: string;
-  priceNpr: number;
   description: string;
   finish?: string;
-  inStock: boolean;
   listedOn: string;
   popularity: number;
-  photo?: { src: string; alt: string; srcSet?: string };
+  photo?: ProductPhoto;
+  additionalPhotos?: ProductPhoto[];
+  otherSizes?: ProductVariant[];
+  ingredients?: string;
+  directions?: string;
 }

@@ -36,7 +36,15 @@ function BotanicalPlaceholder({ category }: { category: string }) {
   );
 }
 
-export function ProductImage({ product, eager = false }: { product: Product; eager?: boolean }) {
+export function ProductImage({
+  product,
+  eager = false,
+  compact = false,
+}: {
+  product: Product;
+  eager?: boolean;
+  compact?: boolean;
+}) {
   const [failedSrc, setFailedSrc] = useState<string>();
   const { photo, category, name } = product;
   return (
@@ -58,7 +66,7 @@ export function ProductImage({ product, eager = false }: { product: Product; eag
           aria-label={`${name} — photo pending`}
         >
           <BotanicalPlaceholder category={category.slug} />
-          <span className="text-xs text-muted">Photo pending</span>
+          {!compact && <span className="text-xs text-muted">Photo pending</span>}
         </div>
       )}
     </div>
