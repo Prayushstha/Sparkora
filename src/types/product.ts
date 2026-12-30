@@ -11,6 +11,9 @@ export interface Product {
   size: string;
   priceNpr: number;
   description: string;
-  finish: string;
+  finish?: string;
+  inStock: boolean;
+  listedOn: string;
+  popularity: number;
   photo?: { src: string; alt: string; srcSet?: string };
 }

@@ -8,6 +8,6 @@ export async function getStorefront() {
     questions,
     reviews,
     featured: products.slice(0, 3),
-    spotlight: products.find((item) => item.slug === 'silk-leaf'),
+    spotlight: products.find((item) => item.slug === 'waadi-keratin-hair-mask'),
   };
 }

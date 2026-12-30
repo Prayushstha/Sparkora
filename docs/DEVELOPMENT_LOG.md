@@ -31,3 +31,11 @@
 - **Verification.** TypeScript, ESLint, changed-file Prettier and build passed. Chromium checks covered seven widths, carousels, sample routes, bag additions, keyboard FAQs, reduced motion and image fallback.
 - **Known issues.** No supplied photos or visual references were available. The sample bag resets on refresh. Three untouched files have existing formatting differences.
 - **Suggested commit.** `feat: implement Sparkora homepage and featured product sections`
+
+## 2026-12-30 — Phase 05 — Product catalogue and search
+
+- **Work.** Implemented catalogue and search routes, responsive filtering, sorting, pagination, shareable URLs and empty results. Added two original WAADI PNGs and featured both products on the homepage.
+- **Files.** Added `src/assets/products/waadi/`, `src/features/catalogue/`, `src/pages/storefront/CataloguePage.tsx` and the [Phase 05 walkthrough](phases/05-product-catalogue.md). Updated `src/app/router.tsx`, `src/components/header/SearchOverlay.tsx`, `src/data/products.ts`, `src/features/home/ShoppingSections.tsx`, `src/features/products/`, `src/pages/homepage/homepage.tsx`, `src/pages/storefront/SamplePage.tsx`, `src/services/mock/storefront.ts`, `src/types/product.ts`, README, architecture and this log.
+- **Verification.** TypeScript, ESLint, changed-file Prettier and build passed. Chromium production preview checks passed across eight widths. Both supplied images matched the production assets byte for byte.
+- **Known issues.** Stock, NPR prices, dates and rankings are mock data. Six photos remain pending. Three untouched files still differ from the configured formatting.
+- **Suggested commit.** `feat: implement product catalogue filters sorting and search`

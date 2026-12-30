@@ -9,21 +9,30 @@ The pathless parent route renders `App` as the storefront layout. Its `Outlet` c
 | Paths                              | Current content                                 |
 | ---------------------------------- | ----------------------------------------------- |
 | `/`                                | Seven-section homepage                          |
-| `/shop`, `/shop/:category`         | All samples or one category                     |
+| `/shop`, `/shop/:category`         | Paginated and filterable product catalogue      |
+| `/search`                          | Product and brand search with catalogue filters |
 | `/product/:slug`                   | Single sample summary                           |
 | `/about`, `/brands`                | Retailer introduction and directory placeholder |
 | `/contact`, `/stores`, `/policies` | Pending business details and policy status      |
 | `/account`                         | Guest status                                    |
 
-`src/app/router.tsx` routes Home, Shop and product links through `src/pages/storefront/SamplePage.tsx`. The remaining page records in `src/constants/navigation.ts` render through `PreviewPage`. Unknown categories and product slugs use the shared 404.
+`src/app/router.tsx` routes Home, Shop, search and product links through `src/pages/storefront/SamplePage.tsx`. The remaining page records in `src/constants/navigation.ts` render through `PreviewPage`. Unknown categories and product slugs use the shared 404.
 
 ## Component and state ownership
 
 - `src/App.tsx` manages appearance, focus and scroll on navigation. A skip link targets the main landmark.
-- `src/components/header/header.tsx` owns a single active dialog. The native dialog handles modal focus and Escape. `NavLinks.tsx` shares primary links across breakpoints. `SearchOverlay.tsx` filters page names locally and discards the query on close.
+- `src/components/header/header.tsx` owns a single active dialog. The native dialog handles modal focus and Escape. `NavLinks.tsx` shares primary links across breakpoints. `SearchOverlay.tsx` suggests products and pages. Submitting opens the full results route.
 - `src/components/footer/SiteFooter.tsx` groups links from the same page records. Footer colors and the dialog backdrop use semantic tokens in `src/styles/theme.css`.
 - The sample list lives in `App`. `AddSampleContext` passes an append callback to product actions. The header reads the list for its count and preview. Refresh clears it. Replace this with the cart feature in Phase 07.
 - `src/pages/homepage/homepage.tsx` composes sections from `src/features/home/`. Each carousel owns its selection. Native details elements manage FAQ disclosure. See the [homepage walkthrough](phases/04-homepage.md) for files and interactions.
+
+## Catalogue and search
+
+`SamplePage` shares the storefront loading and error states with `CataloguePage`. The URL is the source of truth for applied catalogue state. `src/features/catalogue/catalogue.ts` parses filters, serializes links, matches product text and returns a sorted page without reordering the source array. The header reuses the same text matcher.
+
+`src/features/catalogue/Filters.tsx` shares one form between the desktop sidebar and mobile modal. Inputs remain drafts until applied. The route key resets draft fields during navigation, including browser history changes. See the [Phase 05 walkthrough](phases/05-product-catalogue.md) for the query parameters.
+
+The original PNGs in `src/assets/products/waadi/` are imported by `src/data/products.ts`. The same records drive the homepage, catalogue and product previews. Keep supplied photos separate from sample pricing and stock. Replace local filtering with server-side queries when inventory and pagination become live.
 
 ## Design system
 

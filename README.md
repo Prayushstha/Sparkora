@@ -6,11 +6,13 @@ Sparkora is a frontend prototype for a multi-brand, multi-branch cosmetics retai
 
 ## Project Status
 
-**Phase 04 — Homepage**
+**Phase 05 — Product catalogue and search**
 
-Open `/` to browse four sample products, switch featured items, explore categories, read fictional reviews and expand FAQs. Product and category links open basic previews. Additions to the sample bag survive navigation and clear on reload. Products, brands and NPR prices are illustrative. Marked placeholders reserve space for supplied photography. Search still finds site pages only.
+Open `/shop` to browse eight catalogue entries or try `/search?q=waadi`. Refine results by category, brand, NPR price range or availability. Applied filters, sorting and pagination survive refresh and can be shared by URL.
 
-See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md) and the [Phase 04 walkthrough](docs/phases/04-homepage.md).
+The WAADI Keratin Shampoo and Keratin Hair Mask use the two supplied photos. Other entries are fictional samples with marked placeholders. All prices, inventory, listing dates and popularity rankings are mock data. The bag still clears on reload and product pages remain short previews.
+
+See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md) and the [Phase 05 walkthrough](docs/phases/05-product-catalogue.md).
 
 ## Design Direction
 
@@ -50,8 +52,8 @@ The visual identity is provisional and may evolve during development.
 - [x] Product categories
 - [x] Popular products showcase
 - [x] Interactive product spotlight
-- [ ] Product catalogue
-- [ ] Product search, filtering and sorting
+- [x] Product catalogue
+- [x] Product search, filtering and sorting
 - [ ] Individual product details
 - [ ] Shopping cart drawer
 - [ ] Checkout
@@ -138,7 +140,8 @@ Sparkora
 - **02** — Design system and theme (implemented)
 - **03** — Shared layout and navigation (implemented)
 - **04** — Homepage (implemented using mock data)
-- **05–08** — Catalogue, search, product details, cart and simulated checkout
+- **05** — Product catalogue and search (implemented)
+- **06–08** — Product details, cart and simulated checkout
 - **09–11** — Mock authentication, customer account and branch information
 - **12–13** — Seller and administration dashboards
 - **14–15** — Motion, accessibility, responsive refinement and final audit

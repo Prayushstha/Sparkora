@@ -11,6 +11,7 @@ export function AppRoutes() {
       <Route element={<App />}>
         <Route index element={<SamplePage home />} />
         <Route path="/shop/:category?" element={<SamplePage />} />
+        <Route path="/search" element={<SamplePage />} />
         <Route path="/product/:slug" element={<SamplePage />} />
         {Object.values(pages)
           .filter((page) => page !== pages.home && page !== pages.shop)

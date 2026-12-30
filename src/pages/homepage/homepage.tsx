@@ -14,7 +14,7 @@ export function HomePage({ data }: { data: Storefront }) {
       <title>Sparkora</title>
       {featured.length > 0 && <HeroCarousel products={featured} />}
       <CategorySection categories={categories} />
-      <PopularProducts products={products} />
+      <PopularProducts products={products.slice(0, 4)} />
       {spotlight && <ProductSpotlight product={spotlight} />}
       <AboutSection />
       {reviews.length > 0 && <ReviewCarousel reviews={reviews} />}

@@ -14,6 +14,12 @@ export function AddSample({ product }: { product: Product }) {
     return () => window.clearTimeout(timeout);
   }, [added]);
   if (!add) throw new Error('Missing sample bag provider');
+  if (!product.inStock)
+    return (
+      <button type="button" className="button w-full px-1" disabled>
+        Out of stock
+      </button>
+    );
   const Icon = added ? Check : Plus;
   return (
     <button
@@ -35,8 +41,10 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="flex min-w-0 flex-col">
       <Link className="group flex flex-1 flex-col" to={`/product/${product.slug}`}>
-        <div className="aspect-[4/5]">
-          <ProductImage product={product} />
+        <div className="relative aspect-square w-full shrink-0">
+          <div className="absolute inset-0">
+            <ProductImage product={product} />
+          </div>
         </div>
         <p className="mt-5 text-xs font-medium text-muted">{product.brand}</p>
         <h3 className="mt-1 font-sans text-base leading-snug font-semibold underline-offset-4 group-hover:underline">

@@ -69,7 +69,7 @@ export function ProductSpotlight({ product }: { product: Product }) {
         <dl className="mb-6 text-sm">
           {[
             ['Brand', product.brand],
-            ['Finish', product.finish],
+            product.finish ? ['Finish', product.finish] : ['Category', product.category.name],
             ['Size', product.size],
             ['Sample price', price(product)],
           ].map(([label, value]) => (

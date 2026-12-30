@@ -1,13 +1,14 @@
 import { Link, useParams } from 'react-router';
-import { ProductCard, AddSample } from '../../features/products/ProductCard';
+import { AddSample } from '../../features/products/ProductCard';
 import { price } from '../../features/products/samples';
 import { ProductImage } from '../../features/products/ProductImage';
 import { useStorefront } from '../../features/products/useStorefront';
 import { NotFoundPage } from '../errors/NotFoundPage';
+import { CataloguePage } from './CataloguePage';
 import { HomePage } from '../homepage/homepage';
 
 export function SamplePage({ home = false }: { home?: boolean }) {
-  const { category, slug } = useParams();
+  const { slug } = useParams();
   const { data, failed } = useStorefront();
   if (failed)
     return (
@@ -52,27 +53,5 @@ export function SamplePage({ home = false }: { home?: boolean }) {
       </section>
     );
   }
-  const selected = data.categories.find((item) => item.slug === category);
-  if (category && !selected) return <NotFoundPage />;
-  const items = data.products.filter((product) => !selected || product.category.slug === category);
-  const heading = selected?.name ?? 'Shop all';
-  return (
-    <section className="min-w-0 bg-surface px-gutter py-12">
-      <title>{heading} · Sparkora</title>
-      <h1>{heading}</h1>
-      <p className="my-5 text-sm text-muted">
-        Sample products and prices{' '}
-        {selected && (
-          <Link to="/shop" className="ml-3 underline">
-            View all
-          </Link>
-        )}
-      </p>
-      <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-        {items.map((item) => (
-          <ProductCard key={item.slug} product={item} />
-        ))}
-      </div>
-    </section>
-  );
+  return <CataloguePage data={data} />;
 }
