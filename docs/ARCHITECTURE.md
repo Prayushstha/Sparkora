@@ -4,16 +4,23 @@
 
 Vite serves `index.html`. Its module script loads `src/main.tsx`, which verifies the mount element, imports global CSS and mounts React in Strict Mode. One `BrowserRouter` reads the browser location and provides navigation history to `AppRoutes` in `src/app/router.tsx`.
 
-| Path | Component                                             | Behavior                          |
-| ---- | ----------------------------------------------------- | --------------------------------- |
-| `/`  | `App` in `src/App.tsx`                                | Renders the existing header only  |
-| `*`  | `NotFoundPage` in `src/pages/errors/NotFoundPage.tsx` | Offers a React Router link to `/` |
+The pathless parent route renders `App` as the storefront layout. Its `Outlet` changes while the header, main landmark and footer stay mounted. Unknown paths render `NotFoundPage` inside the same shell. A static host would need to serve the app entry for deep links.
 
-The fallback is client-side. A future static host must serve the app entry on deep links. Register each real page when its feature is ready. The existing empty modules under `src/pages/homepage/` and `src/pages/products/` have no routes.
+| Paths                              | Current content                             |
+| ---------------------------------- | ------------------------------------------- |
+| `/`, `/about`                      | Temporary preview and retailer introduction |
+| `/shop`, `/brands`                 | Empty catalogue and brand directory         |
+| `/contact`, `/stores`, `/policies` | Pending business details and policy status  |
+| `/account`                         | Guest status                                |
+
+`src/constants/navigation.ts` defines the page paths, labels, headings and descriptions. `src/app/router.tsx` maps these records to `PreviewPage` in `src/pages/storefront/PreviewPage.tsx`. Replace each preview route as the corresponding page arrives. Keep one route per path and reuse its navigation metadata. The existing empty modules under `src/pages/homepage/` and `src/pages/products/` remain unused.
 
 ## Component and state ownership
 
-`App` imports `src/App.css` and passes a boolean and an `onToggleTheme` callback to `SiteHeader` in `src/components/header/header.tsx`. The header owns menu visibility. The Home anchor reloads the document, resetting the menu. No global store is needed.
+- `src/App.tsx` manages appearance, focus and scroll on navigation. A skip link targets the main landmark.
+- `src/components/header/header.tsx` owns a single active dialog. The native dialog handles modal focus and Escape. `NavLinks.tsx` shares primary links across breakpoints. `SearchOverlay.tsx` filters page names locally and discards the query on close.
+- `src/components/footer/SiteFooter.tsx` groups links from the same page records. Footer colors and the dialog backdrop use semantic tokens in `src/styles/theme.css`.
+- The bag count is zero until the cart phase. No global store or business data service is needed for these previews.
 
 ## Design system
 

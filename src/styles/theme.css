@@ -1,6 +1,9 @@
 :root {
   color-scheme: light;
   --background: #edeadd;
+  --footer: var(--secondary);
+  --on-footer: var(--background);
+  --scrim: rgb(0 0 0 / 40%);
   --foreground: #272a23;
   --surface: #fffdf7;
   --primary: #586448;
@@ -26,6 +29,8 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
   --background: #171e19;
+  --footer: var(--surface);
+  --on-footer: var(--foreground);
   --foreground: #f3f0e5;
   --surface: #253129;
   --primary: #c4cfab;
@@ -42,6 +47,9 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-footer: var(--footer);
+  --color-on-footer: var(--on-footer);
+  --color-scrim: var(--scrim);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-primary: var(--primary);

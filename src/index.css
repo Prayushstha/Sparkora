@@ -48,3 +48,13 @@
     accent-color: var(--primary);
   }
 }
+
+@layer base {
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
+
+  footer {
+    --focus: var(--on-footer);
+  }
+}

@@ -15,3 +15,11 @@
 - **Verification.** TypeScript, ESLint, changed-file formatting and build passed. Chromium checks passed across six viewport widths. Checked theme persistence and storage fallback, font loading, contrast, keyboard focus, reduced motion, feedback styling and navigation.
 - **Known issues.** Dark colors are provisional. The storefront body and functional search remain pending. Three untouched files still differ from Prettier formatting.
 - **Suggested commit.** `feat: implement theme and reusable design system`
+
+## 2026-12-30 — Phase 03 — Shared layout and navigation
+
+- **Work.** Added persistent navigation, a footer, route previews, page search, guest and empty bag entry points, dialog controls and focus handling.
+- **Files.** Updated `src/App.tsx`, `src/app/router.tsx`, `src/components/header/`, `src/pages/errors/NotFoundPage.tsx`, `src/index.css`, `src/styles/theme.css`, `README.md`, `docs/ARCHITECTURE.md` and this log. Added `src/components/footer/SiteFooter.tsx`, `src/constants/navigation.ts`, `src/pages/storefront/PreviewPage.tsx` and the [Phase 03 walkthrough](phases/03-shared-layout.md).
+- **Verification.** TypeScript, ESLint, changed-file Prettier and production build passed. Chromium checks covered seven widths, navigation, page search, dialog dismissal, focus, theme persistence and 404 recovery.
+- **Known issues.** Preview destinations contain no products or customer data. Business details are pending. Three untouched files still differ from repository formatting.
+- **Suggested commit.** `feat: implement responsive site header footer and layouts`

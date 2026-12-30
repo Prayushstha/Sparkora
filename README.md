@@ -6,11 +6,11 @@ Sparkora is a frontend prototype for a multi-brand, multi-branch cosmetics retai
 
 ## Project Status
 
-**Phase 02 — Design system and theme**
+**Phase 03 — Shared layout and navigation**
 
-Run the app to see the existing header at `/`. The mobile menu works. The theme toggle switches the entire page and remembers your choice locally. Search, account controls and destinations beyond Home are unfinished. Unknown URLs show a 404 with a return link. There are no products, backend services, payments or authentication yet.
+Open `/` to explore the responsive header and footer. Search finds site pages. The bag is empty and the account is a guest preview. The theme choice persists locally. Product browsing, checkout, authentication and confirmed business details are pending.
 
-See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md) and the [Phase 02 walkthrough](docs/phases/02-design-system.md).
+See [architecture](docs/ARCHITECTURE.md), the [development log](docs/DEVELOPMENT_LOG.md) and the [Phase 03 walkthrough](docs/phases/03-shared-layout.md).
 
 ## Design Direction
 
@@ -44,8 +44,8 @@ The visual identity is provisional and may evolve during development.
 
 ### Customer Experience
 
-- [ ] Responsive navigation
-- [ ] Light and dark themes
+- [x] Responsive navigation
+- [x] Light and dark themes
 - [ ] Animated product hero carousel
 - [ ] Product categories
 - [ ] Popular products showcase
@@ -136,7 +136,8 @@ Sparkora
 
 - **01** — Project foundation and architecture (implemented)
 - **02** — Design system and theme (implemented)
-- **03–04** — Shared layout and homepage
+- **03** — Shared layout and navigation (implemented)
+- **04** — Homepage
 - **05–08** — Catalogue, search, product details, cart and simulated checkout
 - **09–11** — Mock authentication, customer account and branch information
 - **12–13** — Seller and administration dashboards
