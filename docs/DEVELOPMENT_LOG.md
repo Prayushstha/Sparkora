@@ -93,3 +93,11 @@
 - **Verification.** TypeScript, ESLint, changed-file formatting, build and Chromium checks passed. Verified branch isolation, navigation, filters, edits and delivered revenue.
 - **Known issues.** Sample data resets on reload and runs separately from customer purchases.
 - **Suggested commit.** `feat: implement branch seller dashboard prototype`
+
+## 2026-12-30 — Phase 13 — Administration dashboard
+
+- **Work.** Added global branch and product editing, filtered inventory and orders, staff assignments and comparative analytics. Matched the browser router to Vite’s configured base path.
+- **Files.** Updated `src/main.tsx`, routing, dashboard layout, retail components and services, admin and shared seller pages, staff data, README and architecture. See the [Phase 13 walkthrough](phases/13-administration-dashboard.md).
+- **Verification.** TypeScript, ESLint, changed-file formatting, build and Chromium checks passed. Checked shared stock, branch visibility, order updates, staff assignment and sample reports.
+- **Known issues.** Roles and transactions are illustrative. A refresh restores sample data. Static hosting requires a deep-link fallback.
+- **Suggested commit.** `feat: implement central administration dashboard prototype`

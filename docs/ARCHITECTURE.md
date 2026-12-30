@@ -2,9 +2,9 @@
 
 ## Startup and routing
 
-Vite serves `index.html`. Its module script loads `src/main.tsx`, which verifies the mount element, imports global CSS and mounts React in Strict Mode. One `BrowserRouter` reads the browser location and provides navigation history to `AppRoutes` in `src/app/router.tsx`.
+Vite serves `index.html`. Its module script loads `src/main.tsx`, which verifies the mount element, imports global CSS and mounts React in Strict Mode. One `BrowserRouter` uses Vite’s `import.meta.env.BASE_URL` as its basename (currently `/Sparkora/`), reads the browser location and provides navigation history to `AppRoutes` in `src/app/router.tsx`.
 
-The pathless parent route renders `App` as the storefront layout. Its `Outlet` changes while the header, main landmark and footer stay mounted. Unknown paths render `NotFoundPage` inside the same shell. A static host would need to serve the app entry for deep links.
+The pathless parent route renders `App` as the storefront layout. The main landmark stays mounted. Dashboard routes supply their own navigation in place of the storefront header and footer. Unmatched routes render `NotFoundPage`. A static host would need to serve the app entry for deep links.
 
 | Paths                                                          | Current content                                        |
 | -------------------------------------------------------------- | ------------------------------------------------------ |
@@ -22,7 +22,7 @@ The pathless parent route renders `App` as the storefront layout. Its `Outlet` c
 | `/account/orders/:orderId?`                                    | History or simulated tracking for one order            |
 | `/account/addresses`, `/account/wishlist`, `/account/settings` | Session address book, saved products and preferences   |
 
-`src/app/router.tsx` routes Home, Shop, search and product links through `src/pages/storefront/SamplePage.tsx`. The remaining page records in `src/constants/navigation.ts` render through `PreviewPage`. Unknown categories and product slugs use the shared 404.
+`src/app/router.tsx` routes Home, Shop, search and product links through `src/pages/storefront/SamplePage.tsx`. About, Brands and Policies render through `PreviewPage`. Unknown categories and product slugs use the shared 404.
 
 ## Component and state ownership
 
@@ -100,3 +100,12 @@ BranchProvider surrounds the routes. Its in-memory list starts with getBranches 
 ## Retail dashboards
 
 RetailProvider inside BranchProvider keeps sample management records alive across client-side navigation. App keeps the customer session and cart mounted while DashboardLayout replaces the storefront header and footer. The dashboard stylesheet follows controls in `src/index.css`. Tables scroll locally on narrow screens. Seller pages use the branch ID supplied through outlet context. See [Phase 12](phases/12-seller-dashboard.md).
+
+| Base      | Child routes                                                                  | Scope                                                      |
+| --------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `/seller` | `products`, `inventory`, `orders/:orderId?`, `sales`                          | One selected branch                                        |
+| `/admin`  | `branches`, `products`, `inventory`, `orders/:orderId?`, `staff`, `analytics` | Global directory and catalogue, branch filtering elsewhere |
+
+`src/services/retailService.ts` exposes the mock retail initializer and stock and revenue helpers. Branches use stable IDs so renaming a location preserves assignments and history. Inventory joins scoped branches and global products, defaulting missing pairs to zero units and unlisted. Listing and price overrides belong to the branch. A completed order uses its original unit price for reporting.
+
+Admin pages in `src/pages/admin/` manage locations, the catalogue and staff. Overview, inventory, orders and sales reuse the components in `src/pages/seller/`. BranchPerformance adds side-by-side figures for the selected scope. Roles describe possible access only. See the [Phase 13 walkthrough](phases/13-administration-dashboard.md).

@@ -6,7 +6,21 @@ Sparkora is a frontend prototype for a multi-brand, multi-branch cosmetics retai
 
 ## Project Status
 
-**Phase 10 — Customer account**
+**Phase 13 — Administration dashboard**
+
+Open the Vite URL ending in `/Sparkora/`. Routes below are relative to that base. Use the storefront footer to switch demos.
+
+| Area                                                         | What to try                                                                                |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| [Stores and contact](docs/phases/11-branch-discovery.md)     | Search `/stores` by city and open a branch enquiry at `/contact`.                          |
+| [Seller](docs/phases/12-seller-dashboard.md)                 | At `/seller`, choose a branch, change its listing price, adjust stock and update an order. |
+| [Administration](docs/phases/13-administration-dashboard.md) | At `/admin`, compare branches, add a product, assign staff and filter analytics.           |
+
+### Known limitations
+
+Branch names and locations are fictional. The enquiry form sends nothing. Dashboard routes are open and role permissions are illustrative. Changes to management data last until reload. Both dashboards share sample records for December 2026. Storefront checkout and product availability run independently.
+
+### Customer account
 
 Open `/login` with a fictional email such as `mira@example.test` and a made-up password of at least eight characters. You can also register at `/register`. The account overview at `/account` shows recent orders and shortcuts to saved addresses and wishlist items.
 
@@ -79,13 +93,13 @@ The visual identity is provisional and may evolve during development.
 
 ### Central Administration
 
-- [ ] Multi-branch management
-- [ ] Centralized product catalogue
-- [ ] Staff accounts and permissions
-- [ ] Sales analytics
-- [ ] Inventory monitoring
+- [x] Multi-branch management
+- [x] Centralized product catalogue
+- [x] Staff assignments and simulated permissions
+- [x] Sales analytics
+- [x] Inventory monitoring
 
-Seller and administration requirements are subject to further planning.
+Branch operations and permissions remain provisional pending stakeholder feedback.
 
 ## Technology Stack
 
@@ -149,7 +163,7 @@ Sparkora
 - **09** — Authentication interface (implemented)
 - **10** — Customer account (implemented)
 - **11** — Store and business information (implemented)
-- **12–13** — Seller and administration dashboards
+- **12–13** — Seller and administration dashboards (implemented)
 - **14–15** — Motion, accessibility, responsive refinement and final audit
 
 Backend development and production deployment are separate projects.
